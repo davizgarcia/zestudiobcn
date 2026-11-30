@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "../globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ContadorVisitas from "@/components/ContadorVisitas";
 import { Locale, dictionaries } from "@/i18n";
 import { trabajos } from "@/data/trabajos";
 
@@ -65,6 +66,7 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer dict={dict.footer} lang={validLang} />
+        <ContadorVisitas />
       </body>
     </html>
   );
