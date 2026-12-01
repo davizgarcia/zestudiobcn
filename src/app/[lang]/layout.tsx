@@ -9,30 +9,96 @@ import { trabajos } from "@/data/trabajos";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const TITLE = "Z Estudio BCN | Estudio de Producción Musical en Barcelona";
-const DESCRIPTION = "Estudio de producción musical en Barcelona. Composición, producción, publicidad, mezcla, mastering";
+const SITIO = "https://zestudiobcn.com";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://zestudiobcn.com"),
-  title: TITLE,
-  description: DESCRIPTION,
-  keywords: "estudio de grabación Barcelona, producción musical Barcelona, mezcla y mastering Barcelona, grabar canción Barcelona",
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "https://zestudiobcn.com",
-    siteName: "Z Estudio BCN",
+/** Titulo y descripcion por idioma: es lo que se lee en Google */
+const SEO = {
+  es: {
+    title: "Z Estudio BCN | Estudio de grabación y producción musical en Barcelona",
+    description:
+      "Estudio de grabación y producción musical en Barcelona. Composición, producción, grabación, mezcla y mastering, con instrumentos y equipo analógico vintage.",
     locale: "es_ES",
-    type: "website",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Logo de Z Estudio BCN" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/og-image.jpg"],
+  en: {
+    title: "Z Estudio BCN | Recording and music production studio in Barcelona",
+    description:
+      "Recording and music production studio in Barcelona. Songwriting, production, recording, mixing and mastering, with vintage analogue gear and instruments.",
+    locale: "en_GB",
   },
-};
+  ca: {
+    title: "Z Estudio BCN | Estudi de gravació i producció musical a Barcelona",
+    description:
+      "Estudi de gravació i producció musical a Barcelona. Composició, producció, gravació, mescla i masterització, amb instruments i equip analògic vintage.",
+    locale: "ca_ES",
+  },
+} as const;
+
+const IDIOMAS = ["es", "en", "ca"] as const;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const idioma = (lang === "en" || lang === "ca" ? lang : "es") as keyof typeof SEO;
+  const { title, description, locale } = SEO[idioma];
+
+  return {
+    metadataBase: new URL(SITIO),
+    title,
+    description,
+    keywords:
+      "estudio de grabación Barcelona, estudio de música Barcelona, producción musical Barcelona, mezcla y mastering Barcelona, grabar maqueta Barcelona, productor musical Barcelona",
+    alternates: {
+      canonical: `${SITIO}/${idioma}`,
+      languages: {
+        ...Object.fromEntries(IDIOMAS.map((i) => [i, `${SITIO}/${i}`])),
+        "x-default": `${SITIO}/es`,
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: `${SITIO}/${idioma}`,
+      siteName: "Z Estudio BCN",
+      locale,
+      type: "website",
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Logo de Z Estudio BCN" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/og-image.jpg"],
+    },
+  };
+}
+
+/** Ficha del negocio para Google: quienes somos, donde estamos y donde mas estamos */
+function fichaNegocio(idioma: keyof typeof SEO) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${SITIO}/#estudio`,
+    name: "Z Estudio BCN",
+    description: SEO[idioma].description,
+    url: `${SITIO}/${idioma}`,
+    email: "hola@zestudiobcn.com",
+    image: `${SITIO}/og-image.jpg`,
+    logo: `${SITIO}/logos/z-mark.png`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Barcelona",
+      postalCode: "08024",
+      addressCountry: "ES",
+    },
+    areaServed: { "@type": "City", name: "Barcelona" },
+    founder: { "@type": "Person", name: "David García" },
+    knowsLanguage: ["es", "ca", "en"],
+    sameAs: ["https://instagram.com/zestudiobcn"],
+  };
+}
 
 export async function generateStaticParams() {
   return [{ lang: "es" }, { lang: "en" }, { lang: "ca" }];
@@ -67,6 +133,10 @@ export default async function RootLayout({
         </main>
         <Footer dict={dict.footer} lang={validLang} />
         <ContadorVisitas />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(fichaNegocio(validLang as keyof typeof SEO)) }}
+        />
       </body>
     </html>
   );
