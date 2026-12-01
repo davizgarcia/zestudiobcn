@@ -16,6 +16,35 @@ import { galeria } from "@/data/galeria";
 import { gear, type GearCategory } from "@/data/gear";
 import { Locale, dictionaries } from "@/i18n";
 
+const SITIO = "https://zestudiobcn.com";
+
+/**
+ * Los trabajos, en el formato que entiende Google: cada tema o disco con su
+ * artista, su portada y el estudio como productor. Asi, quien busque una de
+ * estas canciones puede acabar aqui.
+ */
+function fichaTrabajos() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Trabajos de Z Estudio BCN",
+    numberOfItems: trabajos.length,
+    itemListElement: trabajos.slice(0, 24).map((trabajo, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": trabajo.tipo === "album" ? "MusicAlbum" : "MusicRecording",
+        name: trabajo.title,
+        byArtist: trabajo.artists.map((nombre) => ({ "@type": "MusicGroup", name: nombre })),
+        image: `${SITIO}${trabajo.cover}`,
+        url: `https://open.spotify.com/${trabajo.tipo ?? "track"}/${trabajo.spotifyId}`,
+        datePublished: trabajo.released,
+        producer: { "@id": `${SITIO}/#estudio` },
+      },
+    })),
+  };
+}
+
 /** La lista "Z ESTUDIO BCN" esta hecha pero todavia no se muestra */
 const MOSTRAR_LISTA = false;
 
@@ -47,6 +76,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="text-center mb-10">
             <h3 className="text-3xl font-bold text-white">{dict.trabajos.musicTitle}</h3>
           </div>
+
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(fichaTrabajos()) }}
+          />
 
           <TrabajosGrid
             trabajos={trabajos}

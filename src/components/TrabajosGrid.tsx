@@ -90,7 +90,15 @@ export default function TrabajosGrid({
   };
 
   const tope = maximo ?? trabajos.length;
-  const mostradas = expanded ? trabajos.slice(0, tope) : trabajos.slice(0, VISIBLES);
+  // se pintan todas las que caben y las que todavia no tocan se ocultan con
+  // CSS: asi Google ve los titulos y los artistas de todos los trabajos
+  const mostradas = trabajos.slice(0, tope);
+  const oculta = (index: number) => {
+    if (expanded) return "";
+    if (index >= VISIBLES) return "hidden";
+    if (index >= VISIBLES_MOVIL) return "hidden sm:block";
+    return "";
+  };
   const ocultos = trabajos.length - VISIBLES_MOVIL;
 
   return (
@@ -106,7 +114,7 @@ export default function TrabajosGrid({
         return (
           <article
             key={trabajo.spotifyId}
-            className={`group ${!expanded && index >= VISIBLES_MOVIL ? "hidden sm:block" : ""}`}
+            className={`group ${oculta(index)}`}
           >
             <div
               className={`relative aspect-square overflow-hidden rounded-xl border transition-colors ${
