@@ -50,6 +50,11 @@ export async function generateMetadata({
     description,
     keywords:
       "estudio de grabación Barcelona, estudio de música Barcelona, producción musical Barcelona, mezcla y mastering Barcelona, grabar maqueta Barcelona, productor musical Barcelona",
+    // el codigo lo da Google Search Console; se pone en Netlify como
+    // GOOGLE_SITE_VERIFICATION y aparece solo si existe
+    verification: process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : undefined,
     alternates: {
       canonical: `${SITIO}/${idioma}`,
       languages: {
