@@ -15,9 +15,9 @@ export type Video = {
  */
 export const videos: Video[] = [
   {
-    youtubeId: "-qa6mlJ8Yzg",
+    youtubeId: "ROBVh5tl1EE",
     brand: "Vèrtex (TV3)",
-    title: "Vèrtex TV3",
+    title: "Vertex Sintonia TV3",
     tipo: "publicidad",
   },
   {
@@ -27,7 +27,7 @@ export const videos: Video[] = [
     tipo: "publicidad",
   },
   {
-    youtubeId: "VDXOQylJR4c",
+    youtubeId: "Hz5i2j8XC1E",
     brand: "Cupra",
     title: "CUPRA RAVAL",
     tipo: "publicidad",
