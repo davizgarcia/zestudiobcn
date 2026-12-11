@@ -63,6 +63,8 @@ export const dictionaries = {
     },
     estudio: {
       gearTitle: "Equipamiento",
+      gearToggle: "Ver listado de equipamiento",
+      gearToggleClose: "Ocultar listado",
       galleryTitle: "Galería",
       title: "El Estudio",
       subtitle: "Un espacio diseñado para la creatividad. Acústica cuidada, ambiente relajado y el mejor equipo analógico y digital.",
@@ -217,6 +219,8 @@ export const dictionaries = {
     },
     estudio: {
       gearTitle: "Equipment",
+      gearToggle: "See equipment list",
+      gearToggleClose: "Hide list",
       galleryTitle: "Gallery",
       title: "The Studio",
       subtitle: "A space designed for creativity. Careful acoustics, relaxed atmosphere and the best analog and digital equipment.",
@@ -371,6 +375,8 @@ export const dictionaries = {
     },
     estudio: {
       gearTitle: "Equipament",
+      gearToggle: "Veure llistat d'equipament",
+      gearToggleClose: "Amagar el llistat",
       galleryTitle: "Galeria",
       title: "L'Estudi",
       subtitle: "Un espai dissenyat per a la creativitat. Acústica cuidada, ambient relaxat i el millor equip analògic i digital.",

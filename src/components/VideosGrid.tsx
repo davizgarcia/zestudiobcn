@@ -23,7 +23,11 @@ export default function VideosGrid({
   if (videos.length === 0) return null;
 
   const hayBoton = !!limite && !!labels && videos.length > limite;
-  const visibles = hayBoton && !expanded ? videos.slice(0, limite) : videos;
+  // Se pintan TODOS los videos y los que todavia no tocan se tapan con CSS,
+  // igual que en TrabajosGrid. Si se cortaran con slice, los que quedan detras
+  // del boton "Ver mas" no estarian en el HTML y Google no los veria nunca.
+  const oculto = (index: number) =>
+    hayBoton && !expanded && index >= limite! ? "hidden" : "";
 
   return (
     <div id={anchor} className="scroll-mt-28">
@@ -32,8 +36,8 @@ export default function VideosGrid({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        {visibles.map((video) => (
-          <div key={video.youtubeId}>
+        {videos.map((video, index) => (
+          <div key={video.youtubeId} className={oculto(index)}>
             <div className="aspect-video overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950">
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
@@ -46,6 +50,9 @@ export default function VideosGrid({
               />
             </div>
             <p className="mt-3 text-lg font-bold text-white">{video.brand}</p>
+            {/* El titulo real, visible: es lo que lee Google y lo que
+                identifica al video cuando la marca sola no basta */}
+            <p className="mt-0.5 text-sm text-neutral-400">{video.title}</p>
           </div>
         ))}
       </div>

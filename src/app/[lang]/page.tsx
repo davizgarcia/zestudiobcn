@@ -1,7 +1,7 @@
 import { 
   Mic, Sliders, Guitar,
   Speaker, Headphones, Disc,
-  Mail, MapPin, Instagram, Music
+  Mail, MapPin, Instagram, Music, ChevronDown
 } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
 import ContactForm from "@/components/ContactForm";
@@ -223,11 +223,22 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <Galeria categorias={galeria} titulo={dict.estudio.galleryTitle} lang={validLang} />
           </div>
 
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <h2 className="text-4xl font-bold text-white">{dict.estudio.gearTitle}</h2>
           </div>
 
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-6">
+          {/* El listado va plegado: en movil era un muro enorme entre la
+              galeria y el formulario de contacto. Es un <details> nativo a
+              proposito: el contenido sigue en el HTML aunque este cerrado,
+              asi que Google lee igual todos los modelos, y funciona sin JS. */}
+          <details className="group">
+            <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/50 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-amber-500 hover:text-amber-500 [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">{dict.estudio.gearToggle}</span>
+              <span className="hidden group-open:inline">{dict.estudio.gearToggleClose}</span>
+              <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+            </summary>
+
+            <div className="mt-10 columns-1 md:columns-2 lg:columns-3 gap-6">
             {gear.map((category) => {
               const Icon = gearIcons[category.icon];
               return (
@@ -256,7 +267,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 </div>
               );
             })}
-          </div>
+            </div>
+          </details>
         </div>
       </section>
 

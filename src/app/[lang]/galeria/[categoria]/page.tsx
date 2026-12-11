@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import GaleriaFotos from "@/components/GaleriaFotos";
 import { galeria } from "@/data/galeria";
+import { gear } from "@/data/gear";
 import { Locale, dictionaries } from "@/i18n";
+
+const SITIO = "https://zestudiobcn.com";
 
 export async function generateStaticParams() {
   return ["es", "en", "ca"].flatMap((lang) =>
@@ -20,8 +23,50 @@ export async function generateMetadata({
   const { lang, categoria } = await params;
   const c = galeria.find((x) => x.id === categoria);
   if (!c) return {};
-  const titulo = lang === "en" ? c.titleEn : lang === "ca" ? c.titleCa : c.title;
-  return { title: `${titulo} | Z Estudio BCN` };
+  const idioma = lang === "en" || lang === "ca" ? lang : "es";
+  // Para Google se usa el nombre descriptivo ("Guitarras electricas"), no la
+  // palabra que se pinta sobre la foto ("Electric"), que no dice nada.
+  const titulo = c.seo
+    ? c.seo[idioma]
+    : idioma === "en"
+      ? c.titleEn
+      : idioma === "ca"
+        ? c.titleCa
+        : c.title;
+  // Unos cuantos modelos reales de los que se ven en esta galeria: es lo que
+  // hace que una busqueda tipo "Fender Telecaster Barcelona" pueda caer aqui.
+  const modelos = (c.gear ?? [])
+    .flatMap((titulo) => gear.find((g) => g.title === titulo)?.items ?? [])
+    .map((item) => item.name)
+    .slice(0, 5)
+    .join(", ");
+  const descripcion = {
+    es: `${titulo} del estudio de grabación Z Estudio BCN, en Barcelona.`,
+    en: `${titulo} at Z Estudio BCN, a recording studio in Barcelona.`,
+    ca: `${titulo} de l'estudi de gravació Z Estudio BCN, a Barcelona.`,
+  }[idioma] + (modelos ? ` ${modelos}.` : "");
+
+  return {
+    title: `${titulo} | Z Estudio BCN`,
+    description: descripcion,
+    alternates: {
+      canonical: `${SITIO}/${idioma}/galeria/${c.id}`,
+      languages: {
+        ...Object.fromEntries(
+          ["es", "en", "ca"].map((i) => [i, `${SITIO}/${i}/galeria/${c.id}`])
+        ),
+        "x-default": `${SITIO}/es/galeria/${c.id}`,
+      },
+    },
+    openGraph: {
+      title: `${titulo} | Z Estudio BCN`,
+      description: descripcion,
+      url: `${SITIO}/${idioma}/galeria/${c.id}`,
+      siteName: "Z Estudio BCN",
+      type: "article",
+      images: [{ url: c.portada, alt: titulo }],
+    },
+  };
 }
 
 export default async function CategoriaPage({

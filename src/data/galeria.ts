@@ -13,6 +13,18 @@ export type CategoriaGaleria = {
   titleCa: string;
   /** Foto que se usa de portada en la seccion ZEstudio */
   portada: string;
+  /**
+   * Titulo para buscadores. El title de arriba es la palabra que se pinta
+   * encima de la foto ("Electric"), que queda bien pero no dice nada en
+   * Google: esto es lo que se usa en el <title> y en la descripcion.
+   */
+  seo?: { es: string; en: string; ca: string };
+  /**
+   * Categorias de gear.ts que se ven en esta galeria. Sirve para que la
+   * descripcion de la pagina nombre modelos reales ("Fender Telecaster")
+   * en vez de generalidades.
+   */
+  gear?: string[];
   fotos: Foto[];
 };
 
@@ -26,6 +38,8 @@ export type CategoriaGaleria = {
 export const galeria: CategoriaGaleria[] = [
   {
     id: "guitarras-electricas",
+    seo: { es: "Guitarras eléctricas", en: "Electric guitars", ca: "Guitarres elèctriques" },
+    gear: ["Guitarras eléctricas", "Bajos"],
     title: "Electric",
     titleEn: "Electric",
     titleCa: "Electric",
@@ -62,6 +76,8 @@ export const galeria: CategoriaGaleria[] = [
   },
   {
     id: "instrumentos-acusticos",
+    seo: { es: "Instrumentos acústicos", en: "Acoustic instruments", ca: "Instruments acústics" },
+    gear: ["Guitarras acústicas", "Guitarras de nylon", "Otros instrumentos acústicos"],
     title: "Acoustic",
     titleEn: "Acoustic",
     titleCa: "Acoustic",
@@ -82,6 +98,8 @@ export const galeria: CategoriaGaleria[] = [
   },
   {
     id: "amplificadores",
+    seo: { es: "Amplificadores", en: "Amplifiers", ca: "Amplificadors" },
+    gear: ["Amplificadores"],
     title: "Amplificadores",
     titleEn: "Amplifiers",
     titleCa: "Amplificadors",
@@ -100,6 +118,8 @@ export const galeria: CategoriaGaleria[] = [
   },
   {
     id: "otros-instrumentos",
+    seo: { es: "Otros instrumentos", en: "Other instruments", ca: "Altres instruments" },
+    gear: ["Otros instrumentos"],
     title: "Otros instrumentos",
     titleEn: "Other instruments",
     titleCa: "Altres instruments",

@@ -80,6 +80,38 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * Los servicios del estudio, en el formato que entiende Google. Se sacan del
+ * mismo diccionario que pinta la seccion "Servicios", asi que van traducidos
+ * y no se quedan desfasados si se cambia un texto.
+ */
+function catalogoServicios(idioma: Locale) {
+  const p = dictionaries[idioma].produccion;
+  const servicios: { nombre: string; desc: string }[] = [
+    { nombre: p.compTitle, desc: p.compDesc },
+    { nombre: p.prodTitle, desc: p.prodDesc },
+    { nombre: p.recTitle, desc: p.recDesc },
+    { nombre: p.mixTitle, desc: p.mixDesc },
+    { nombre: p.masterTitle, desc: p.masterDesc },
+  ];
+  return {
+    "@type": "OfferCatalog",
+    name: p.title,
+    itemListElement: servicios.map((s, i) => ({
+      "@type": "Offer",
+      position: i + 1,
+      itemOffered: {
+        "@type": "Service",
+        name: s.nombre,
+        description: s.desc,
+        serviceType: s.nombre,
+        provider: { "@id": `${SITIO}/#estudio` },
+        areaServed: { "@type": "City", name: "Barcelona" },
+      },
+    })),
+  };
+}
+
 /** Ficha del negocio para Google: quienes somos, donde estamos y donde mas estamos */
 function fichaNegocio(idioma: keyof typeof SEO) {
   return {
@@ -101,7 +133,8 @@ function fichaNegocio(idioma: keyof typeof SEO) {
     areaServed: { "@type": "City", name: "Barcelona" },
     founder: { "@type": "Person", name: "David García" },
     knowsLanguage: ["es", "ca", "en"],
-    sameAs: ["https://instagram.com/zestudiobcn"],
+    sameAs: ["https://instagram.com/zestudiobcn", "https://www.youtube.com/@zestudiobcn"],
+    hasOfferCatalog: catalogoServicios(idioma as Locale),
   };
 }
 

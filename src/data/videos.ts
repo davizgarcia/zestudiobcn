@@ -7,6 +7,14 @@ export type Video = {
   title: string;
   /** En que bloque se muestra */
   tipo: "live" | "publicidad";
+  /**
+   * El video esta subido como "Oculto" (no listado) en YouTube.
+   * Se incrusta y se reproduce igual, pero Google no puede acceder a el, asi
+   * que NO se le pone ficha de video (VideoObject): declararia un video que
+   * el buscador no puede comprobar. Lo que si lo posiciona es el texto de la
+   * pagina: la marca y el titulo, que se pintan debajo del reproductor.
+   */
+  oculto?: boolean;
 };
 
 /**
@@ -19,6 +27,7 @@ export const videos: Video[] = [
     brand: "Vèrtex (TV3)",
     title: "Vertex Sintonia TV3",
     tipo: "publicidad",
+    oculto: true,
   },
   {
     youtubeId: "0q8EYsyjP2Y",
@@ -31,6 +40,7 @@ export const videos: Video[] = [
     brand: "Cupra",
     title: "CUPRA RAVAL",
     tipo: "publicidad",
+    oculto: true,
   },
   {
     youtubeId: "PZWDiXDwSek",
