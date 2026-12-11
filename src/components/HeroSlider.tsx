@@ -5,15 +5,24 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type Ui = { prevSlide: string; nextSlide: string; goToSlide: string };
 
+/** Lo que se queda la primera diapositiva: da tiempo a leerla al entrar */
+const MS_PRIMERA = 7000;
+/** Lo que se queda cada una de las demas */
+const MS_RESTO = 4500;
+
 export default function HeroSlider({ slides, ui }: { slides: any[]; ui: Ui }) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    // Un temporizador por diapositiva, no un intervalo fijo: asi la primera
+    // puede durar mas, y al pasar de diapositiva a mano el reloj empieza de cero
+    // en vez de saltar enseguida.
+    const espera = current === 0 ? MS_PRIMERA : MS_RESTO;
+    const timer = setTimeout(() => {
       setCurrent((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-    }, 5000); // Cambia de slide cada 5 segundos
-    return () => clearInterval(timer);
-  }, []);
+    }, espera);
+    return () => clearTimeout(timer);
+  }, [current, slides.length]);
 
   const nextSlide = () => setCurrent((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
   const prevSlide = () => setCurrent((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
