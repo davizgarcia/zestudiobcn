@@ -45,35 +45,68 @@ function fichaTrabajos() {
   };
 }
 
+/** 149 segundos -> "PT2M29S", que es como Google quiere la duracion */
+function duracionISO(segundos: number) {
+  const m = Math.floor(segundos / 60);
+  const s = segundos % 60;
+  return `PT${m ? `${m}M` : ""}${s ? `${s}S` : ""}` || "PT0S";
+}
+
 /**
- * Los videos del canal del estudio, en el formato que entiende Google: con
- * esto una busqueda como "sintonia Vertex TV3" puede caer aqui con miniatura.
- * Solo entran los que llevan "ficha" en videos.ts, es decir los nuestros y
- * publicos; los de canales ajenos se quedan fuera a proposito.
+ * Los videos en los que ha trabajado el estudio, en el formato que entiende
+ * Google: con esto una busqueda como "sintonia Vertex TV3" puede caer aqui
+ * con miniatura.
+ *
+ * Lo que se declara es lo cierto en cada caso: quien publico el video va de
+ * publisher (el canal de Aperol, el de BalconyTV, el del estudio...) y el
+ * estudio va de productor, que es el trabajo que hizo. No se declara el
+ * estudio como publisher de un video que subio otro.
  */
 function fichaVideos(idioma: Locale) {
-  const propios = videos.filter((v) => v.ficha);
-  if (propios.length === 0) return null;
+  const conFicha = videos.filter((v) => v.ficha);
+  if (conFicha.length === 0) return null;
+
+  const plantilla = {
+    musica: {
+      es: (v: string, m: string) => `Música de «${v}», para ${m}, compuesta y producida en Z Estudio BCN, estudio de grabación y producción musical en Barcelona.`,
+      en: (v: string, m: string) => `Music for «${v}», for ${m}, composed and produced at Z Estudio BCN, a recording and music production studio in Barcelona.`,
+      ca: (v: string, m: string) => `Música de «${v}», per a ${m}, composta i produïda a Z Estudio BCN, estudi de gravació i producció musical a Barcelona.`,
+    },
+    sonido: {
+      es: (v: string, m: string) => `«${v}», de ${m}. Grabación y mezcla de sonido en Z Estudio BCN, estudio de grabación y producción musical en Barcelona.`,
+      en: (v: string, m: string) => `«${v}», by ${m}. Sound recording and mixing at Z Estudio BCN, a recording and music production studio in Barcelona.`,
+      ca: (v: string, m: string) => `«${v}», de ${m}. Gravació i mescla de so a Z Estudio BCN, estudi de gravació i producció musical a Barcelona.`,
+    },
+  };
+
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Vídeos de Z Estudio BCN",
-    numberOfItems: propios.length,
-    itemListElement: propios.map((video, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "VideoObject",
-        name: `${video.brand} · ${video.title}`,
-        description: video.ficha!.desc[idioma],
-        thumbnailUrl: `https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg`,
-        uploadDate: video.ficha!.publicado,
-        duration: video.ficha!.duracion,
-        embedUrl: `https://www.youtube.com/embed/${video.youtubeId}`,
-        contentUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
-        publisher: { "@id": `${SITIO}/#estudio` },
-      },
-    })),
+    name: "Vídeos con música y sonido de Z Estudio BCN",
+    numberOfItems: conFicha.length,
+    itemListElement: conFicha.map((video, i) => {
+      const f = video.ficha!;
+      return {
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "VideoObject",
+          name: `${video.brand} · ${video.title}`,
+          description: f.desc
+            ? f.desc[idioma]
+            : plantilla[f.rol][idioma](video.title, video.brand),
+          thumbnailUrl: `https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg`,
+          uploadDate: f.publicado,
+          duration: duracionISO(f.segundos),
+          embedUrl: `https://www.youtube.com/embed/${video.youtubeId}`,
+          contentUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
+          publisher: f.canal
+            ? { "@type": "Organization", name: f.canal }
+            : { "@id": `${SITIO}/#estudio` },
+          producer: { "@id": `${SITIO}/#estudio` },
+        },
+      };
+    }),
   };
 }
 

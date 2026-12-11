@@ -3,16 +3,17 @@ export type Video = {
   youtubeId: string;
   /** Marca o produccion: "League of Legends", "Aperol"... */
   brand: string;
-  /** Titulo real del video en YouTube: no se muestra, sirve de texto alternativo */
+  /** Titulo real del video en YouTube: se ve bajo el reproductor */
   title: string;
   /** En que bloque se muestra */
   tipo: "live" | "publicidad";
   /**
-   * Solo para los videos del canal del estudio (youtube.com/@zestudiobcn).
-   * Con esto se le monta a Google una ficha de video completa, que es lo que
-   * puede sacarlo como resultado con miniatura. Los videos de canales ajenos
-   * (Aperol, BalconyTV, LoL Esports...) no la llevan: no son nuestros para
-   * describirlos. A esos los posiciona el titulo, que se ve bajo el reproductor.
+   * Datos para montarle a Google una ficha de video, que es lo que puede
+   * sacarlo como resultado con miniatura.
+   *
+   * La lleva todo video en el que el estudio haya hecho el trabajo, este en
+   * el canal que este. Lo que cambia es QUE se declara: el canal que lo
+   * publico va como publisher, y el estudio como productor, que es lo cierto.
    *
    * Importante: el video tiene que estar en PUBLICO en YouTube. Si esta como
    * "Oculto", Google no puede comprobarlo y la ficha sale invalida.
@@ -20,9 +21,17 @@ export type Video = {
   ficha?: {
     /** Fecha de subida en YouTube (AAAA-MM-DD) */
     publicado: string;
-    /** Duracion en formato ISO 8601: PT22S son 22 segundos */
-    duracion: string;
-    desc: { es: string; en: string; ca: string };
+    /** Duracion en segundos, tal como la da YouTube */
+    segundos: number;
+    /**
+     * Canal de YouTube que publico el video. Si no se pone, es el del
+     * estudio (youtube.com/@zestudiobcn).
+     */
+    canal?: string;
+    /** Que hizo el estudio: la musica, o grabarlo y mezclarlo */
+    rol: "musica" | "sonido";
+    /** Descripcion a medida. Si falta, se genera a partir de "rol" */
+    desc?: { es: string; en: string; ca: string };
   };
 };
 
@@ -38,11 +47,12 @@ export const videos: Video[] = [
     tipo: "publicidad",
     ficha: {
       publicado: "2026-12-11",
-      duracion: "PT22S",
+      segundos: 22,
+      rol: "musica",
       desc: {
-        es: "Sintonía del programa Vèrtex de TV3, compuesta, producida y grabada en Z Estudio BCN, Barcelona.",
-        en: "Theme music for Vèrtex, a TV3 programme, composed, produced and recorded at Z Estudio BCN in Barcelona.",
-        ca: "Sintonia del programa Vèrtex de TV3, composta, produïda i gravada a Z Estudio BCN, Barcelona.",
+        es: "Sintonía del programa Vèrtex de TV3, compuesta, producida y grabada en Z Estudio BCN, estudio de grabación en Barcelona.",
+        en: "Theme music for Vèrtex, a TV3 programme, composed, produced and recorded at Z Estudio BCN, a recording studio in Barcelona.",
+        ca: "Sintonia del programa Vèrtex de TV3, composta, produïda i gravada a Z Estudio BCN, estudi de gravació a Barcelona.",
       },
     },
   },
@@ -51,6 +61,7 @@ export const videos: Video[] = [
     brand: "Aperol",
     title: "Himno de la Amistad",
     tipo: "publicidad",
+    ficha: { publicado: "2025-07-09", segundos: 41, canal: "El Publicista", rol: "musica" },
   },
   {
     youtubeId: "Hz5i2j8XC1E",
@@ -59,11 +70,12 @@ export const videos: Video[] = [
     tipo: "publicidad",
     ficha: {
       publicado: "2026-12-11",
-      duracion: "PT23S",
+      segundos: 23,
+      rol: "musica",
       desc: {
-        es: "Música del spot publicitario de CUPRA Raval, compuesta, producida y grabada en Z Estudio BCN, Barcelona.",
-        en: "Music for the CUPRA Raval advert, composed, produced and recorded at Z Estudio BCN in Barcelona.",
-        ca: "Música de l'espot publicitari de CUPRA Raval, composta, produïda i gravada a Z Estudio BCN, Barcelona.",
+        es: "Música del spot publicitario de CUPRA Raval, compuesta, producida y grabada en Z Estudio BCN, estudio de grabación en Barcelona.",
+        en: "Music for the CUPRA Raval advert, composed, produced and recorded at Z Estudio BCN, a recording studio in Barcelona.",
+        ca: "Música de l'espot publicitari de CUPRA Raval, composta, produïda i gravada a Z Estudio BCN, estudi de gravació a Barcelona.",
       },
     },
   },
@@ -72,47 +84,55 @@ export const videos: Video[] = [
     brand: "League of Legends",
     title: "We have something in common · EU LCS Finals Hamburg",
     tipo: "publicidad",
+    ficha: { publicado: "2017-04-20", segundos: 149, canal: "LoL Esports", rol: "musica" },
   },
   {
     youtubeId: "DjgmJfqKPRQ",
     brand: "League of Legends",
     title: "EU LCS Spring Finals Hamburg · Aftermovie",
     tipo: "publicidad",
+    ficha: { publicado: "2017-04-30", segundos: 210, canal: "LoL Esports", rol: "musica" },
   },
   {
     youtubeId: "bnIL-j_lW5I",
     brand: "Malmö 040",
     title: "Los de Siempre (En directo · Live Session)",
     tipo: "live",
+    ficha: { publicado: "2025-07-07", segundos: 201, canal: "Malmö 040", rol: "sonido" },
   },
   {
     youtubeId: "sOSRONM8zik",
     brand: "Malmö 040, Maren",
     title: "Voy a Estar (En directo · Live Session)",
     tipo: "live",
+    ficha: { publicado: "2025-05-21", segundos: 210, canal: "Malmö 040", rol: "sonido" },
   },
   {
     youtubeId: "74BUbGuBhoA",
     brand: "Hey Kid",
     title: "noche de san juan (en directo)",
     tipo: "live",
+    ficha: { publicado: "2025-05-07", segundos: 173, canal: "Hey Kid", rol: "sonido" },
   },
   {
     youtubeId: "2NZ-mldmRZQ",
     brand: "Love of Lesbian",
     title: "Cuando no me ves (BalconyTV)",
     tipo: "live",
+    ficha: { publicado: "2016-05-25", segundos: 627, canal: "BalconyTV", rol: "sonido" },
   },
   {
     youtubeId: "KND-2c4tdSk",
     brand: "Carla Morrison",
     title: "Eres tú (BalconyTV)",
     tipo: "live",
+    ficha: { publicado: "2013-11-27", segundos: 339, canal: "BalconyTV", rol: "sonido" },
   },
   {
     youtubeId: "s-K6VLwyPTU",
     brand: "Tommy Emmanuel",
     title: "El vaquero (BalconyTV)",
     tipo: "live",
+    ficha: { publicado: "2016-03-23", segundos: 504, canal: "BalconyTV", rol: "sonido" },
   },
 ];
