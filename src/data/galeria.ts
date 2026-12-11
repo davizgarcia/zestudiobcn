@@ -126,7 +126,7 @@ export const galeria: CategoriaGaleria[] = [
     portada: "/images/estudio/rhodes-mark-i.jpg",
     fotos: [
       { src: "/images/galeria/foto-bateria.jpg", alt: "Batería Yamaha Recording Custom microfoneada, en Z Estudio BCN" },
-      { src: "/images/estudio/rhodes-mark-i.jpg", alt: "Piano eléctrico Fender Rhodes, en Z Estudio BCN" },
+      { src: "/images/estudio/rhodes-mark-i.jpg", alt: "Piano eléctrico Fender Rhodes Mark I Stage de 1979, en Z Estudio BCN" },
     ],
   },
 ];

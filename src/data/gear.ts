@@ -105,7 +105,7 @@ export const gear: GearCategory[] = [
     titleCa: "Altres instruments",
     icon: "keys",
     items: [
-      { name: "Fender Rhodes MkII", detail: "1979" },
+      { name: "Fender Rhodes Mark I Stage", detail: "1979" },
       { name: "Yamaha CK61" },
       { name: "Studiologic 73", detail: "Contrapesado" },
       { name: "Batería Yamaha Recording Custom", detail: "90's" },
