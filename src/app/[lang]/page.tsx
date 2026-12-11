@@ -45,6 +45,38 @@ function fichaTrabajos() {
   };
 }
 
+/**
+ * Los videos del canal del estudio, en el formato que entiende Google: con
+ * esto una busqueda como "sintonia Vertex TV3" puede caer aqui con miniatura.
+ * Solo entran los que llevan "ficha" en videos.ts, es decir los nuestros y
+ * publicos; los de canales ajenos se quedan fuera a proposito.
+ */
+function fichaVideos(idioma: Locale) {
+  const propios = videos.filter((v) => v.ficha);
+  if (propios.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Vídeos de Z Estudio BCN",
+    numberOfItems: propios.length,
+    itemListElement: propios.map((video, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "VideoObject",
+        name: `${video.brand} · ${video.title}`,
+        description: video.ficha!.desc[idioma],
+        thumbnailUrl: `https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg`,
+        uploadDate: video.ficha!.publicado,
+        duration: video.ficha!.duracion,
+        embedUrl: `https://www.youtube.com/embed/${video.youtubeId}`,
+        contentUrl: `https://www.youtube.com/watch?v=${video.youtubeId}`,
+        publisher: { "@id": `${SITIO}/#estudio` },
+      },
+    })),
+  };
+}
+
 /** La lista "Z ESTUDIO BCN" esta hecha pero todavia no se muestra */
 const MOSTRAR_LISTA = false;
 
@@ -97,6 +129,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           {/* Publicidad: el ancla se llama "spots" porque los bloqueadores de
               anuncios ocultan los elementos con id="publicidad" */}
           <div className="mt-24">
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(fichaVideos(validLang as Locale)) }}
+            />
             <VideosGrid
               videos={videos.filter((v) => v.tipo === "publicidad")}
               title={dict.trabajos.videosTitle}

@@ -83,6 +83,19 @@ export default async function CategoriaPage({
 
   const titulo = validLang === "en" ? c.titleEn : validLang === "ca" ? c.titleCa : c.title;
 
+  // Los equipos que se ven en esta galeria, sacados de gear.ts. Es texto de
+  // verdad en la pagina, que es lo que posiciona: quien busque "Gibson ES-345"
+  // o "Fender Telecaster Barcelona" puede acabar aqui.
+  const equipos = (c.gear ?? []).flatMap((titulo) => {
+    const cat = gear.find((g) => g.title === titulo);
+    if (!cat) return [];
+    return [{
+      titulo:
+        validLang === "en" ? cat.titleEn : validLang === "ca" ? cat.titleCa : cat.title,
+      items: cat.items,
+    }];
+  });
+
   return (
     <div className="bg-[#0a0a0a] py-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -100,6 +113,36 @@ export default async function CategoriaPage({
           fotos={c.fotos}
           labels={{ close: dict.ui.close, prev: dict.ui.prevPhoto, next: dict.ui.nextPhoto }}
         />
+
+        {equipos.length > 0 && (
+          <div className="mt-20 border-t border-neutral-800 pt-10">
+            <h2 className="mb-8 text-2xl font-bold text-white">
+              {dict.estudio.galleryGearTitle}
+            </h2>
+            <div className="columns-1 gap-8 sm:columns-2 lg:columns-3">
+              {equipos.map((grupo) => (
+                <div key={grupo.titulo} className="mb-8 break-inside-avoid">
+                  <h3 className="mb-3 border-b border-amber-500/60 pb-2 text-sm font-bold uppercase tracking-widest text-white">
+                    {grupo.titulo}
+                  </h3>
+                  <ul>
+                    {grupo.items.map((item, i) => (
+                      <li
+                        key={i}
+                        className="border-b border-neutral-800 py-2 text-sm text-neutral-300 last:border-b-0"
+                      >
+                        <span className="font-medium text-neutral-100">{item.name}</span>
+                        {item.detail && (
+                          <span className="ml-2 text-xs text-neutral-500">{item.detail}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

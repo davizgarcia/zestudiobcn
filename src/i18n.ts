@@ -64,6 +64,7 @@ export const dictionaries = {
     estudio: {
       gearTitle: "Equipamiento",
       gearToggle: "Ver listado de equipamiento",
+      galleryGearTitle: "Lo que se ve en esta galería",
       gearToggleClose: "Ocultar listado",
       galleryTitle: "Galería",
       title: "El Estudio",
@@ -220,6 +221,7 @@ export const dictionaries = {
     estudio: {
       gearTitle: "Equipment",
       gearToggle: "See equipment list",
+      galleryGearTitle: "What you can see in this gallery",
       gearToggleClose: "Hide list",
       galleryTitle: "Gallery",
       title: "The Studio",
@@ -376,6 +378,7 @@ export const dictionaries = {
     estudio: {
       gearTitle: "Equipament",
       gearToggle: "Veure llistat d'equipament",
+      galleryGearTitle: "El que es veu en aquesta galeria",
       gearToggleClose: "Amagar el llistat",
       galleryTitle: "Galeria",
       title: "L'Estudi",

@@ -8,13 +8,22 @@ export type Video = {
   /** En que bloque se muestra */
   tipo: "live" | "publicidad";
   /**
-   * El video esta subido como "Oculto" (no listado) en YouTube.
-   * Se incrusta y se reproduce igual, pero Google no puede acceder a el, asi
-   * que NO se le pone ficha de video (VideoObject): declararia un video que
-   * el buscador no puede comprobar. Lo que si lo posiciona es el texto de la
-   * pagina: la marca y el titulo, que se pintan debajo del reproductor.
+   * Solo para los videos del canal del estudio (youtube.com/@zestudiobcn).
+   * Con esto se le monta a Google una ficha de video completa, que es lo que
+   * puede sacarlo como resultado con miniatura. Los videos de canales ajenos
+   * (Aperol, BalconyTV, LoL Esports...) no la llevan: no son nuestros para
+   * describirlos. A esos los posiciona el titulo, que se ve bajo el reproductor.
+   *
+   * Importante: el video tiene que estar en PUBLICO en YouTube. Si esta como
+   * "Oculto", Google no puede comprobarlo y la ficha sale invalida.
    */
-  oculto?: boolean;
+  ficha?: {
+    /** Fecha de subida en YouTube (AAAA-MM-DD) */
+    publicado: string;
+    /** Duracion en formato ISO 8601: PT22S son 22 segundos */
+    duracion: string;
+    desc: { es: string; en: string; ca: string };
+  };
 };
 
 /**
@@ -27,7 +36,15 @@ export const videos: Video[] = [
     brand: "Vèrtex (TV3)",
     title: "Vertex Sintonia TV3",
     tipo: "publicidad",
-    oculto: true,
+    ficha: {
+      publicado: "2026-12-11",
+      duracion: "PT22S",
+      desc: {
+        es: "Sintonía del programa Vèrtex de TV3, compuesta, producida y grabada en Z Estudio BCN, Barcelona.",
+        en: "Theme music for Vèrtex, a TV3 programme, composed, produced and recorded at Z Estudio BCN in Barcelona.",
+        ca: "Sintonia del programa Vèrtex de TV3, composta, produïda i gravada a Z Estudio BCN, Barcelona.",
+      },
+    },
   },
   {
     youtubeId: "0q8EYsyjP2Y",
@@ -40,7 +57,15 @@ export const videos: Video[] = [
     brand: "Cupra",
     title: "CUPRA RAVAL",
     tipo: "publicidad",
-    oculto: true,
+    ficha: {
+      publicado: "2026-12-11",
+      duracion: "PT23S",
+      desc: {
+        es: "Música del spot publicitario de CUPRA Raval, compuesta, producida y grabada en Z Estudio BCN, Barcelona.",
+        en: "Music for the CUPRA Raval advert, composed, produced and recorded at Z Estudio BCN in Barcelona.",
+        ca: "Música de l'espot publicitari de CUPRA Raval, composta, produïda i gravada a Z Estudio BCN, Barcelona.",
+      },
+    },
   },
   {
     youtubeId: "PZWDiXDwSek",
