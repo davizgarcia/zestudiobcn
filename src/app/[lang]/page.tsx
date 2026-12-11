@@ -24,12 +24,15 @@ const SITIO = "https://zestudiobcn.com";
  * estas canciones puede acabar aqui.
  */
 function fichaTrabajos() {
+  // Se declaran los mismos que se listan: si numberOfItems dice 75 y solo
+  // van 24, Google lo marca como incoherente.
+  const listados = trabajos.slice(0, 24);
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Trabajos de Z Estudio BCN",
-    numberOfItems: trabajos.length,
-    itemListElement: trabajos.slice(0, 24).map((trabajo, i) => ({
+    numberOfItems: listados.length,
+    itemListElement: listados.map((trabajo, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
