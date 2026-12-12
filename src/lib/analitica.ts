@@ -30,11 +30,14 @@ export function diasAtras(cuantos: number): string[] {
 }
 
 export function almacen() {
-  // Sin consistency: "strong". La consistencia fuerte usa un camino distinto
-  // de la API de Netlify, y ese camino no responde en este proyecto. Para un
-  // contador de visitas la consistencia normal sobra: como mucho se pierde
-  // alguna visita suelta cuando dos caen a la vez.
-  return getStore({ name: ALMACEN });
+  // La consistencia fuerte hace falta para que onlyIfMatch cuente bien.
+  //
+  // Nota (12-dic-2026): en el proyecto zestudiobcn-fsen el almacen no
+  // responde, ni con consistencia fuerte ni sin ella: toda operacion se
+  // queda colgada y la corta conTiempoLimite(). Se probo quitarla y no
+  // cambio nada, asi que el problema no es este. Netlify muestra Blobs
+  // como "Not in use yet" en el proyecto.
+  return getStore({ name: ALMACEN, consistency: "strong" });
 }
 
 /**
