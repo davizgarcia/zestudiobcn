@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { almacen, claveDia, resumenVacio, type ResumenDia } from "@/lib/analitica";
+import { almacen, claveDia, conTiempoLimite, resumenVacio, type ResumenDia } from "@/lib/analitica";
 
 /** Suma una visita al resumen del dia. Sin cookies y sin guardar la IP. */
 
@@ -70,20 +70,25 @@ export async function POST(request: Request) {
     // varias visitas a la vez pueden pisarse: escribimos solo si nadie ha
     // tocado el resumen mientras tanto, y si nos pisan, reintentamos
     for (let intento = 0; intento < MAX_INTENTOS; intento++) {
-      const actual = await store.getWithMetadata(clave, { type: "json" });
+      const actual = await conTiempoLimite(store.getWithMetadata(clave, { type: "json" }));
       if (!actual) {
-        const escrito = await store.setJSON(clave, sumar(resumenVacio(), ruta, codigoPais, procedencia), {
-          onlyIfNew: true,
-        });
+        const escrito = await conTiempoLimite(
+          store.setJSON(clave, sumar(resumenVacio(), ruta, codigoPais, procedencia), {
+            onlyIfNew: true,
+          })
+        );
         if (escrito.modified !== false) return NextResponse.json({ ok: true });
       } else {
         const nuevo = sumar(actual.data as ResumenDia, ruta, codigoPais, procedencia);
-        const escrito = await store.setJSON(clave, nuevo, { onlyIfMatch: actual.etag });
+        const escrito = await conTiempoLimite(store.setJSON(clave, nuevo, { onlyIfMatch: actual.etag }));
         if (escrito.modified !== false) return NextResponse.json({ ok: true });
       }
     }
-  } catch {
-    // sin almacen (por ejemplo en local) la visita simplemente no se cuenta
+  } catch (fallo) {
+    // sin almacen (por ejemplo en local) la visita simplemente no se cuenta.
+    // Se deja constancia en el registro: si esto sale en produccion, es que
+    // el almacen de Netlify no esta respondiendo.
+    console.error("[visita] no se pudo guardar:", fallo);
     return NextResponse.json({ ok: false }, { status: 202 });
   }
 

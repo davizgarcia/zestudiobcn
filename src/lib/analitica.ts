@@ -33,6 +33,32 @@ export function almacen() {
   return getStore({ name: ALMACEN, consistency: "strong" });
 }
 
+/**
+ * Corta cualquier operacion del almacen que tarde de mas.
+ *
+ * Hace falta porque cuando el almacen no esta disponible NO da error: se
+ * queda colgado. La funcion de Netlify se queda esperando hasta su tope de
+ * 60 s y la matan, asi que el try/catch de quien llama no llega a saltar
+ * nunca. Con esto el fallo es inmediato y el visitante no espera.
+ */
+export async function conTiempoLimite<T>(promesa: Promise<T>, ms = 2500): Promise<T> {
+  let temporizador: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promesa,
+      new Promise<never>((_, rechaza) => {
+        temporizador = setTimeout(
+          () => rechaza(new Error(`el almacen no respondio en ${ms} ms`)),
+          ms
+        );
+      }),
+    ]);
+  } finally {
+    // sin esto el temporizador pendiente retrasa el cierre de la funcion
+    if (temporizador) clearTimeout(temporizador);
+  }
+}
+
 export function resumenVacio(): ResumenDia {
   return { total: 0, paginas: {}, paises: {}, origenes: {} };
 }

@@ -1,4 +1,4 @@
-import { almacen, diasAtras, resumenVacio, type ResumenDia } from "@/lib/analitica";
+import { almacen, conTiempoLimite, diasAtras, resumenVacio, type ResumenDia } from "@/lib/analitica";
 
 /** El panel lee los contadores en cada visita, nunca se guarda en cache */
 export const dynamic = "force-dynamic";
@@ -33,7 +33,9 @@ async function leer(): Promise<Datos> {
   const resumenes = await Promise.all(
     dias.map(async (dia) => {
       try {
-        const datos = (await store.get(`dia/${dia}`, { type: "json" })) as ResumenDia | null;
+        const datos = (await conTiempoLimite(
+          store.get(`dia/${dia}`, { type: "json" })
+        )) as ResumenDia | null;
         return { dia, resumen: datos ?? resumenVacio() };
       } catch {
         return { dia, resumen: resumenVacio() };
