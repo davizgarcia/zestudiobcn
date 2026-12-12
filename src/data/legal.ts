@@ -15,7 +15,15 @@
 export const TITULAR = {
   nombre: "David García García",
   nif: "72087051Z",
-  direccion: "Alexandre de Torrelles, 15-2 · 08024 Barcelona",
+  /**
+   * 15 es el numero de la calle y "bajos 2" el piso: no es un segundo.
+   * En catalan se escribe "baixos 2a".
+   */
+  direccion: {
+    es: "Alexandre de Torrelles, 15, bajos 2ª · 08024 Barcelona",
+    en: "Alexandre de Torrelles, 15, bajos 2ª · 08024 Barcelona, Spain",
+    ca: "Alexandre de Torrelles, 15, baixos 2a · 08024 Barcelona",
+  },
   email: "hola@zestudiobcn.com",
   web: "https://zestudiobcn.com",
 } as const;
@@ -36,7 +44,7 @@ export const avisoLegal: Record<"es" | "en" | "ca", PaginaLegal> = {
         parrafos: [
           `Titular: ${TITULAR.nombre}`,
           `NIF: ${TITULAR.nif}`,
-          `Domicilio: ${TITULAR.direccion}`,
+          `Domicilio: ${TITULAR.direccion.es}`,
           `Correo electrónico: ${TITULAR.email}`,
           `Sitio web: ${TITULAR.web}`,
           "Actividad: estudio de grabación y producción musical (composición, producción, grabación, mezcla y mastering).",
@@ -81,7 +89,7 @@ export const avisoLegal: Record<"es" | "en" | "ca", PaginaLegal> = {
         parrafos: [
           `Owner: ${TITULAR.nombre}`,
           `Spanish tax ID (NIF): ${TITULAR.nif}`,
-          `Address: ${TITULAR.direccion}`,
+          `Address: ${TITULAR.direccion.en}`,
           `Email: ${TITULAR.email}`,
           `Website: ${TITULAR.web}`,
           "Activity: recording and music production studio (composing, production, recording, mixing and mastering).",
@@ -126,7 +134,7 @@ export const avisoLegal: Record<"es" | "en" | "ca", PaginaLegal> = {
         parrafos: [
           `Titular: ${TITULAR.nombre}`,
           `NIF: ${TITULAR.nif}`,
-          `Domicili: ${TITULAR.direccion}`,
+          `Domicili: ${TITULAR.direccion.ca}`,
           `Correu electrònic: ${TITULAR.email}`,
           `Lloc web: ${TITULAR.web}`,
           "Activitat: estudi de gravació i producció musical (composició, producció, gravació, mescla i masterització).",
@@ -180,7 +188,7 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
         titulo: "Responsable del tratamiento",
         parrafos: [
           `${TITULAR.nombre} · NIF ${TITULAR.nif}`,
-          TITULAR.direccion,
+          TITULAR.direccion.es,
           `Correo electrónico: ${TITULAR.email}`,
         ],
       },
@@ -225,7 +233,7 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
         titulo: "Data controller",
         parrafos: [
           `${TITULAR.nombre} · Spanish tax ID (NIF) ${TITULAR.nif}`,
-          TITULAR.direccion,
+          TITULAR.direccion.en,
           `Email: ${TITULAR.email}`,
         ],
       },
@@ -270,7 +278,7 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
         titulo: "Responsable del tractament",
         parrafos: [
           `${TITULAR.nombre} · NIF ${TITULAR.nif}`,
-          TITULAR.direccion,
+          TITULAR.direccion.ca,
           `Correu electrònic: ${TITULAR.email}`,
         ],
       },
