@@ -42,8 +42,8 @@ export default function Footer({ dict, lang }: { dict: any; lang: string }) {
             &copy; {new Date().getFullYear()} Z Estudio BCN. {dict.rights}
           </p>
           <div className="mt-4 md:mt-0 flex space-x-6">
-            <a href="#" className="text-neutral-500 hover:text-white text-sm">{dict.legal}</a>
-            <a href="#" className="text-neutral-500 hover:text-white text-sm">{dict.privacy}</a>
+            <Link href={`/${lang}/aviso-legal`} className="text-neutral-500 hover:text-white text-sm">{dict.legal}</Link>
+            <Link href={`/${lang}/privacidad`} className="text-neutral-500 hover:text-white text-sm">{dict.privacy}</Link>
           </div>
         </div>
       </div>

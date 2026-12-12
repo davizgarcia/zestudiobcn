@@ -21,7 +21,10 @@ function conIdiomas(ruta: string, prioridad: number, frecuencia: "weekly" | "mon
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     conIdiomas("", 1, "weekly"),
+    conIdiomas("/gear", 0.7, "monthly"),
     conIdiomas("/galeria", 0.6, "monthly"),
     ...galeria.map((categoria) => conIdiomas(`/galeria/${categoria.id}`, 0.5, "monthly")),
+    conIdiomas("/aviso-legal", 0.1, "monthly"),
+    conIdiomas("/privacidad", 0.1, "monthly"),
   ];
 }
