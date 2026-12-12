@@ -30,7 +30,11 @@ export function diasAtras(cuantos: number): string[] {
 }
 
 export function almacen() {
-  return getStore({ name: ALMACEN, consistency: "strong" });
+  // Sin consistency: "strong". La consistencia fuerte usa un camino distinto
+  // de la API de Netlify, y ese camino no responde en este proyecto. Para un
+  // contador de visitas la consistencia normal sobra: como mucho se pierde
+  // alguna visita suelta cuando dos caen a la vez.
+  return getStore({ name: ALMACEN });
 }
 
 /**
