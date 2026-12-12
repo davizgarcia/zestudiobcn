@@ -4,12 +4,13 @@
  * Los datos del titular son reales y obligatorios: la LSSI-CE pide nombre,
  * NIF y domicilio de quien presta el servicio.
  *
- * La politica de privacidad describe lo que esta web hace de verdad, que es
- * muy poco: el formulario de contacto NO envia nada a ningun servidor, abre
- * el programa de correo del visitante con el mensaje escrito; y el contador
- * de visitas no pone cookies ni guarda la IP, solo suma un recuento diario.
- * Si algun dia se cambia el formulario por uno que envie al servidor, o se
- * anade analitica de terceros, HAY QUE ACTUALIZAR ESTOS TEXTOS.
+ * La politica de privacidad describe lo que esta web hace de verdad, que
+ * desde el 12-dic-2026 es nada: no hay cookies, ni analitica propia, ni de
+ * terceros, y el formulario de contacto NO envia nada a ningun servidor,
+ * abre el programa de correo del visitante con el mensaje escrito.
+ * Si algun dia se anade analitica, o se cambia el formulario por uno que
+ * envie al servidor, HAY QUE ACTUALIZAR ESTOS TEXTOS y revisar si hace
+ * falta banner de cookies.
  */
 
 export const TITULAR = {
@@ -181,7 +182,7 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
       {
         titulo: "En resumen",
         parrafos: [
-          "Esta web no usa cookies, no te sigue y no recoge tus datos personales. Por eso no verás ningún aviso de cookies: no hay nada que consentir.",
+          "Esta web no usa cookies, no te sigue, no recoge tus datos personales y no lleva ningún sistema de analítica, ni propio ni de terceros. Por eso no verás ningún aviso de cookies: no hay nada que consentir.",
           "El formulario de contacto no envía nada a ningún servidor: abre tu propio programa de correo con el mensaje ya escrito, para que lo envíes tú. Hasta que no le des a enviar en tu correo, aquí no ha pasado nada.",
         ],
       },
@@ -198,7 +199,6 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
         parrafos: [
           "Si nos escribes un correo: tratamos tu nombre, tu dirección de correo y lo que nos cuentes, con la única finalidad de responderte y, si hay encargo, gestionarlo. La base legal es tu propia solicitud (artículo 6.1.b del RGPD) y nuestro interés legítimo en atender a quien nos escribe (artículo 6.1.f).",
           "Conservamos esa correspondencia mientras dure la relación y, después, el tiempo que exijan las obligaciones legales (por ejemplo, las fiscales). Si prefieres que borremos un correo antes, pídelo y se borra.",
-          "Contador de visitas: la web lleva un recuento propio, sin cookies y sin guardar tu dirección IP. Solo se suma, por día, cuántas visitas ha tenido cada página, desde qué país (el código de dos letras, tipo ES) y desde qué sitio se ha llegado. Son cifras agregadas que no permiten identificar a nadie, ni a ti ni a tu dispositivo.",
           "No se hace perfilado ni decisiones automatizadas, y no se vende ni cede tu información a nadie con fines comerciales.",
         ],
       },
@@ -226,7 +226,7 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
       {
         titulo: "In short",
         parrafos: [
-          "This site uses no cookies, does not track you and does not collect your personal data. That is why you will see no cookie banner: there is nothing to consent to.",
+          "This site uses no cookies, does not track you, does not collect your personal data and carries no analytics of any kind, neither its own nor third-party. That is why you will see no cookie banner: there is nothing to consent to.",
           "The contact form sends nothing to any server: it opens your own mail program with the message already written, for you to send. Until you press send in your own email, nothing has happened here.",
         ],
       },
@@ -243,7 +243,6 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
         parrafos: [
           "If you email us: we process your name, your email address and whatever you tell us, for the sole purpose of replying and, if there is work to do, handling it. The legal basis is your own request (Article 6.1.b GDPR) and our legitimate interest in answering those who write to us (Article 6.1.f).",
           "We keep that correspondence for as long as the relationship lasts and afterwards for as long as legal obligations require (tax rules, for instance). If you would rather we deleted an email sooner, ask and it is deleted.",
-          "Visit counter: the site keeps its own count, without cookies and without storing your IP address. All that is recorded, per day, is how many visits each page had, from which country (the two-letter code, such as ES) and which site they came from. These are aggregate figures that cannot identify anyone, neither you nor your device.",
           "There is no profiling or automated decision-making, and your information is never sold or passed to anyone for commercial purposes.",
         ],
       },
@@ -271,7 +270,7 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
       {
         titulo: "En resum",
         parrafos: [
-          "Aquest web no fa servir galetes, no et segueix i no recull les teves dades personals. Per això no hi veuràs cap avís de galetes: no hi ha res a consentir.",
+          "Aquest web no fa servir galetes, no et segueix, no recull les teves dades personals i no porta cap sistema d'analítica, ni propi ni de tercers. Per això no hi veuràs cap avís de galetes: no hi ha res a consentir.",
           "El formulari de contacte no envia res a cap servidor: obre el teu propi programa de correu amb el missatge ja escrit, perquè l'enviïs tu. Fins que no premis enviar al teu correu, aquí no ha passat res.",
         ],
       },
@@ -288,7 +287,6 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
         parrafos: [
           "Si ens escrius un correu: tractem el teu nom, la teva adreça de correu i allò que ens expliquis, amb l'única finalitat de respondre't i, si hi ha encàrrec, gestionar-lo. La base legal és la teva pròpia sol·licitud (article 6.1.b del RGPD) i el nostre interès legítim a atendre qui ens escriu (article 6.1.f).",
           "Conservem aquesta correspondència mentre duri la relació i, després, el temps que exigeixin les obligacions legals (per exemple, les fiscals). Si prefereixes que esborrem un correu abans, demana-ho i s'esborra.",
-          "Comptador de visites: el web porta un recompte propi, sense galetes i sense desar la teva adreça IP. Només se suma, per dia, quantes visites ha tingut cada pàgina, des de quin país (el codi de dues lletres, tipus ES) i des de quin lloc s'hi ha arribat. Són xifres agregades que no permeten identificar ningú, ni a tu ni al teu dispositiu.",
           "No es fa perfilat ni decisions automatitzades, i no es ven ni es cedeix la teva informació a ningú amb finalitats comercials.",
         ],
       },
