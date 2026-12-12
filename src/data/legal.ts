@@ -16,14 +16,15 @@ export const TITULAR = {
   nombre: "David García García",
   nif: "72087051Z",
   /**
-   * 15 es el numero de la calle y "bajos 2" el piso: no es un segundo.
-   * En catalan se escribe "baixos 2a".
+   * Decision de David (12-dic-2026): NO publicar la calle ni el numero, solo
+   * la poblacion y el codigo postal, porque el domicilio fiscal es su casa.
+   *
+   * Es una decision suya tomada sabiendo que el articulo 10 de la LSSI pide
+   * el domicilio del prestador y que asi queda incompleto. Si algun dia hay
+   * una direccion que no sea la particular (gestoria, coworking), ponerla
+   * aqui entera y queda resuelto.
    */
-  direccion: {
-    es: "Alexandre de Torrelles, 15, bajos 2ª · 08024 Barcelona",
-    en: "Alexandre de Torrelles, 15, bajos 2ª · 08024 Barcelona, Spain",
-    ca: "Alexandre de Torrelles, 15, baixos 2a · 08024 Barcelona",
-  },
+  direccion: "08024 Barcelona",
   email: "hola@zestudiobcn.com",
   web: "https://zestudiobcn.com",
 } as const;
@@ -44,7 +45,7 @@ export const avisoLegal: Record<"es" | "en" | "ca", PaginaLegal> = {
         parrafos: [
           `Titular: ${TITULAR.nombre}`,
           `NIF: ${TITULAR.nif}`,
-          `Domicilio: ${TITULAR.direccion.es}`,
+          `Domicilio: ${TITULAR.direccion}`,
           `Correo electrónico: ${TITULAR.email}`,
           `Sitio web: ${TITULAR.web}`,
           "Actividad: estudio de grabación y producción musical (composición, producción, grabación, mezcla y mastering).",
@@ -89,7 +90,7 @@ export const avisoLegal: Record<"es" | "en" | "ca", PaginaLegal> = {
         parrafos: [
           `Owner: ${TITULAR.nombre}`,
           `Spanish tax ID (NIF): ${TITULAR.nif}`,
-          `Address: ${TITULAR.direccion.en}`,
+          `Address: ${TITULAR.direccion}, Spain`,
           `Email: ${TITULAR.email}`,
           `Website: ${TITULAR.web}`,
           "Activity: recording and music production studio (composing, production, recording, mixing and mastering).",
@@ -134,7 +135,7 @@ export const avisoLegal: Record<"es" | "en" | "ca", PaginaLegal> = {
         parrafos: [
           `Titular: ${TITULAR.nombre}`,
           `NIF: ${TITULAR.nif}`,
-          `Domicili: ${TITULAR.direccion.ca}`,
+          `Domicili: ${TITULAR.direccion}`,
           `Correu electrònic: ${TITULAR.email}`,
           `Lloc web: ${TITULAR.web}`,
           "Activitat: estudi de gravació i producció musical (composició, producció, gravació, mescla i masterització).",
@@ -188,7 +189,7 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
         titulo: "Responsable del tratamiento",
         parrafos: [
           `${TITULAR.nombre} · NIF ${TITULAR.nif}`,
-          TITULAR.direccion.es,
+          TITULAR.direccion,
           `Correo electrónico: ${TITULAR.email}`,
         ],
       },
@@ -233,7 +234,7 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
         titulo: "Data controller",
         parrafos: [
           `${TITULAR.nombre} · Spanish tax ID (NIF) ${TITULAR.nif}`,
-          TITULAR.direccion.en,
+          TITULAR.direccion,
           `Email: ${TITULAR.email}`,
         ],
       },
@@ -278,7 +279,7 @@ export const privacidad: Record<"es" | "en" | "ca", PaginaLegal> = {
         titulo: "Responsable del tractament",
         parrafos: [
           `${TITULAR.nombre} · NIF ${TITULAR.nif}`,
-          TITULAR.direccion.ca,
+          TITULAR.direccion,
           `Correu electrònic: ${TITULAR.email}`,
         ],
       },
