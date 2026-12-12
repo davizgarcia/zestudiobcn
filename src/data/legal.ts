@@ -16,15 +16,15 @@ export const TITULAR = {
   nombre: "David García García",
   nif: "72087051Z",
   /**
-   * Decision de David (12-dic-2026): NO publicar la calle ni el numero, solo
-   * la poblacion y el codigo postal, porque el domicilio fiscal es su casa.
+   * Calle y numero, sin piso: es lo que pide el articulo 10 de la LSSI y
+   * solo se usa aqui, en el aviso legal y la politica de privacidad.
    *
-   * Es una decision suya tomada sabiendo que el articulo 10 de la LSSI pide
-   * el domicilio del prestador y que asi queda incompleto. Si algun dia hay
-   * una direccion que no sea la particular (gestoria, coworking), ponerla
-   * aqui entera y queda resuelto.
+   * NO ponerla en ningun otro sitio (decision de David, 12-dic-2026): el
+   * marcado LocalBusiness que lee Google, el apartado de Contacto y el pie
+   * se quedan con "08024 Barcelona" a secas. El domicilio es su casa y no
+   * quiere que figure como direccion del negocio.
    */
-  direccion: "08024 Barcelona",
+  direccion: "Alexandre de Torrelles, 15 · 08024 Barcelona",
   email: "hola@zestudiobcn.com",
   web: "https://zestudiobcn.com",
 } as const;
