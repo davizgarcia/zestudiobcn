@@ -169,11 +169,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               type="application/ld+json"
               dangerouslySetInnerHTML={{ __html: JSON.stringify(fichaVideos(validLang as Locale)) }}
             />
+            {/* limite 6 con 6 videos: no sale el boton y se ven todos. En
+                cuanto entre un septimo, "Ver mas" vuelve solo. */}
             <VideosGrid
               videos={videos.filter((v) => v.tipo === "publicidad")}
               title={dict.trabajos.videosTitle}
               anchor="spots"
-              limite={4}
+              limite={6}
               labels={{ more: dict.trabajos.showMoreShort, less: dict.trabajos.showLess }}
             />
           </div>

@@ -41,6 +41,16 @@ export type Video = {
  */
 export const videos: Video[] = [
   {
+    youtubeId: "wQucO6R2j50",
+    brand: "Les tres vides de Pau Casals (TV3)",
+    title: "Careta de la serie documental",
+    tipo: "publicidad",
+    // Sin "ficha" a proposito: en YouTube esta OCULTO, y un video oculto no
+    // lo puede comprobar Google, asi que la ficha saldria invalida. El dia
+    // que se ponga en publico, anadirla: publicado 2026-12-21, 45 segundos,
+    // rol "musica", y entonces si la posiciona.
+  },
+  {
     youtubeId: "ROBVh5tl1EE",
     brand: "Vèrtex (TV3)",
     title: "Vertex Sintonia TV3",
