@@ -6,6 +6,7 @@ import RadioPlayer, { type RadioTrack } from "./RadioPlayer";
 import DynamicLogo from "./DynamicLogo";
 import Link from "next/link";
 import { Locale } from "@/i18n";
+import { GEAR_ACTIVO } from "@/config";
 
 export default function Navbar({ dict, ui, lang, radio }: { dict: any, ui: any, lang: Locale, radio: RadioTrack[] }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,9 +15,8 @@ export default function Navbar({ dict, ui, lang, radio }: { dict: any, ui: any, 
   const navLinks = [
     { name: dict.trabajos, href: `/${lang}#trabajos` },
     { name: <><span className="text-amber-500">Z</span>Estudio</>, href: `/${lang}#estudio` },
-    // Gear escondido de momento. La pagina sigue en /[lang]/gear: para
-    // volver a ensenarla basta con descomentar esta linea.
-    { name: dict.gear, href: `/${lang}/gear` },
+    // Gear se enciende y se apaga desde GEAR_ACTIVO, en src/config.ts
+    ...(GEAR_ACTIVO ? [{ name: dict.gear, href: `/${lang}/gear` }] : []),
     { name: dict.nosotros, href: `/${lang}#sobre-nosotros` },
     { name: dict.contacto, href: `/${lang}#contacto` },
   ];

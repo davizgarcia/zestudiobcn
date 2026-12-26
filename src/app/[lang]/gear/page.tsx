@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { GEAR_ACTIVO } from "@/config";
 import { Chakra_Petch, Share_Tech_Mono } from "next/font/google";
 import GearSelector from "@/components/GearSelector";
 import { gearSelector } from "@/data/gearSelector";
@@ -65,6 +67,10 @@ export async function generateStaticParams() {
 }
 
 export default async function GearPage({ params }: { params: Promise<{ lang: string }> }) {
+  // Apagada desde src/config.ts: la pagina se queda entera en el repo, pero
+  // su direccion responde 404 para que nadie la vea ni la indexe.
+  if (!GEAR_ACTIVO) notFound();
+
   const { lang } = await params;
   const validLang = lang === "en" || lang === "ca" ? lang : "es";
 

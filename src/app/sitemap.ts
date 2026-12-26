@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { galeria } from "@/data/galeria";
+import { GEAR_ACTIVO } from "@/config";
 
 const SITIO = "https://zestudiobcn.com";
 const IDIOMAS = ["es", "en", "ca"] as const;
@@ -21,7 +22,7 @@ function conIdiomas(ruta: string, prioridad: number, frecuencia: "weekly" | "mon
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     conIdiomas("", 1, "weekly"),
-    conIdiomas("/gear", 0.7, "monthly"),
+    ...(GEAR_ACTIVO ? [conIdiomas("/gear", 0.7, "monthly")] : []),
     conIdiomas("/galeria", 0.6, "monthly"),
     ...galeria.map((categoria) => conIdiomas(`/galeria/${categoria.id}`, 0.5, "monthly")),
     conIdiomas("/aviso-legal", 0.1, "monthly"),
