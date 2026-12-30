@@ -4,7 +4,7 @@ import "../globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Locale, dictionaries } from "@/i18n";
-import { trabajos } from "@/data/trabajos";
+import { temasRadio } from "@/data/trabajos";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -159,7 +159,7 @@ export default async function RootLayout({
           dict={dict.nav}
           ui={dict.ui}
           lang={validLang as Locale}
-          radio={trabajos.map((t) => ({
+          radio={temasRadio.map((t) => ({
             title: t.title,
             artist: t.artists.join(", "),
             preview: t.preview,

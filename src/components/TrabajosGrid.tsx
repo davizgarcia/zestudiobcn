@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronDown, ChevronUp, ExternalLink, Pause, Play } from "lucide-react";
+import { ChevronDown, ChevronUp, Disc3, ExternalLink, Pause, Play } from "lucide-react";
 /** Sirve tanto para canciones como para episodios de podcast */
 export type Ficha = {
   spotifyId: string;
@@ -12,11 +12,13 @@ export type Ficha = {
   preview: string;
   /** Un disco entero enlaza al album en vez de al tema */
   tipo?: "track" | "album";
+  /** Cancion certificada Disco de Platino */
+  platino?: string;
 };
 import { pausarRadio } from "./RadioPlayer";
 
 type Dict = { showMore: string; showLess: string; showAll?: string };
-type Ui = { play: string; pause: string; cover: string; onSpotify: string };
+type Ui = { play: string; pause: string; cover: string; onSpotify: string; platinum: string };
 
 export default function TrabajosGrid({
   trabajos,
@@ -155,6 +157,12 @@ export default function TrabajosGrid({
               <div className="min-w-0">
                 <h3 className="text-xl font-bold leading-tight text-white">{trabajo.title}</h3>
                 <p className="mt-1 text-amber-500">{artists}</p>
+                {trabajo.platino && (
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs text-neutral-300">
+                    <Disc3 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {ui.platinum}: {trabajo.platino}
+                  </p>
+                )}
               </div>
               <a
                 href={`https://open.spotify.com/${trabajo.tipo ?? spotifyPath}/${trabajo.spotifyId}`}

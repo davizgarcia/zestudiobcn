@@ -15,6 +15,13 @@ export type Trabajo = {
   destacado?: boolean;
   /** "album" para un disco entero: el enlace lleva al album en Spotify */
   tipo?: "track" | "album";
+  /**
+   * true = esta cancion ya esta dentro de un disco que tiene su propia ficha:
+   * no sale suelta en la cuadricula, pero sigue sonando en la radio.
+   */
+  enDisco?: boolean;
+  /** Cancion certificada Disco de Platino: pinta el icono en la ficha */
+  platino?: string;
 };
 
 /**
@@ -25,8 +32,9 @@ export type Trabajo = {
  * solos de mas a menos reproducciones, asi que para anadir un tema basta con
  * pegarlo aqui con su numero de reproducciones, sin preocuparse del orden.
  *
- * Reproducciones anotadas el 17/09/2026 ("Bocetos" y "Ja Emprenya!" eran
- * demasiado recientes y Spotify aun no mostraba su contador).
+ * Reproducciones anotadas el 30/12/2026. En los discos es la suma de sus
+ * canciones. Spotify comparte el contador entre el single y la version del
+ * disco, asi que cada cancion va una sola vez.
  *
  * La web muestra los 18 primeros y el resto se ven al pulsar "Ver mas
  * trabajos", asi la cuadricula queda completa (filas de 3).
@@ -36,13 +44,38 @@ export type Trabajo = {
  */
 const catalogo: Trabajo[] = [
   {
+    // Disco entero: suena "noche de san juan". El premio es de esa cancion
+    // (1x Platino en Promusicae, elportaldemusica.es), no del disco.
+    spotifyId: "62eRw5rCI0KwWWCiEX4tq4",
+    tipo: "album",
+    released: "2024-11-29",
+    title: "a nuevos lugares",
+    artists: ["Hey Kid"],
+    cover: "/images/trabajos/hey-kid-a-nuevos-lugares.jpg",
+    preview: "https://p.scdn.co/mp3-preview/3b6174c22a4ef28b0acd06f72d795b751c36bee7",
+    plays: 92869482,
+    destacado: true,
+    platino: "noche de san juan",
+  },
+  {
+    // Disco entero: suena "ahora que nos perdimos"
+    spotifyId: "1lTecC1ERO5KNAisx73VIW",
+    tipo: "album",
+    released: "2026-02-27",
+    title: "bienvenidos a nuevos lugares",
+    artists: ["Hey Kid"],
+    cover: "/images/trabajos/hey-kid-bienvenidos-a-nuevos-lugares.jpg",
+    preview: "https://p.scdn.co/mp3-preview/09955f4ffc607da67358c1e81b0e022e1cf2fc24",
+    plays: 105867288,
+  },
+  {
     spotifyId: "2G0bNyYe4kiEQ9AyCuw3NQ",
     released: "2026-09-25",
     title: "Bocetos",
     artists: ["DePol"],
     cover: "/images/trabajos/depol-bocetos.jpg",
     preview: "https://p.scdn.co/mp3-preview/69869b1fc4a0831b03ae52c226bcbd53ad590c5f",
-    plays: 0,
+    plays: 377998,
     destacado: true,
   },
   {
@@ -52,7 +85,7 @@ const catalogo: Trabajo[] = [
     artists: ["Malmö 040"],
     cover: "/images/trabajos/malmo-040-despues-de-ti.jpg",
     preview: "https://p.scdn.co/mp3-preview/a60f3322f948e600924489a8377bfe72a696ab06",
-    plays: 0,
+    plays: 56158,
     destacado: true,
   },
   {
@@ -64,7 +97,7 @@ const catalogo: Trabajo[] = [
     artists: ["Maren"],
     cover: "/images/trabajos/maren-ahaztu-baino-lehen.jpg",
     preview: "https://p.scdn.co/mp3-preview/689916ad56c37dc61282285da64f8dd88f367f2e",
-    plays: 0,
+    plays: 541506,
     destacado: true,
   },
   {
@@ -74,7 +107,7 @@ const catalogo: Trabajo[] = [
     artists: ["Ivan Cornejo"],
     cover: "/images/trabajos/ivan-cornejo-ven-a-mi-casa-esta-navidad.jpg",
     preview: "https://p.scdn.co/mp3-preview/75afd1207ec66354fab08e669ffbecec2b3fc717",
-    plays: 4870780,
+    plays: 5563495,
     destacado: true,
   },
   {
@@ -84,7 +117,7 @@ const catalogo: Trabajo[] = [
     artists: ["Hey Kid", "Malmö 040"],
     cover: "/images/trabajos/hey-kid-los-lugares-donde-iras.jpg",
     preview: "https://p.scdn.co/mp3-preview/f5e6420cd57de253dd3141214ec76253e71c237a",
-    plays: 66368162,
+    plays: 71136507,
     destacado: true,
   },
   {
@@ -94,8 +127,8 @@ const catalogo: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-noche-de-san-juan.jpg",
     preview: "https://p.scdn.co/mp3-preview/3b6174c22a4ef28b0acd06f72d795b751c36bee7",
-    plays: 31967280,
-    destacado: true,
+    plays: 36300498,
+    enDisco: true,
   },
   {
     spotifyId: "5i7P2fWF2sTLuNCUsbwlNg",
@@ -104,7 +137,7 @@ const catalogo: Trabajo[] = [
     artists: ["Maren"],
     cover: "/images/trabajos/maren-berandu.jpg",
     preview: "https://p.scdn.co/mp3-preview/cbd3187ce8ff8ca82d07497bc170bd370f5382f7",
-    plays: 0,
+    plays: 82025,
     destacado: true,
   },
   {
@@ -114,7 +147,7 @@ const catalogo: Trabajo[] = [
     artists: ["Paula Koops", "Noan"],
     cover: "/images/trabajos/paula-koops-por-que-no-ser-amigos.jpg",
     preview: "https://p.scdn.co/mp3-preview/1ac3839c85cda11e6ac6b7d74f4d38bbb1cb99dc",
-    plays: 633591,
+    plays: 643339,
     destacado: true,
   },
   {
@@ -124,7 +157,7 @@ const catalogo: Trabajo[] = [
     artists: ["Noan"],
     cover: "/images/trabajos/noan-mi-lugar.jpg",
     preview: "https://p.scdn.co/mp3-preview/19449fb35ec0f1feea0b192ec62c3d4f4a502a5c",
-    plays: 1490650,
+    plays: 1749240,
     destacado: true,
   },
   {
@@ -134,7 +167,7 @@ const catalogo: Trabajo[] = [
     artists: ["PLA MOGUDA"],
     cover: "/images/trabajos/pla-moguda-ja-emprenya.jpg",
     preview: "https://p.scdn.co/mp3-preview/6dec22621facffc74e0442c343fa6034c1a82c52",
-    plays: 0,
+    plays: 4798,
     destacado: true,
   },
   {
@@ -144,7 +177,7 @@ const catalogo: Trabajo[] = [
     artists: ["Malmö 040", "Ciao Marina"],
     cover: "/images/trabajos/malmo-040-la-ultima-cancion.jpg",
     preview: "https://p.scdn.co/mp3-preview/405d3ccb9637ec48ea6327abac7935526acd347b",
-    plays: 25261262,
+    plays: 26155715,
   },
   {
     spotifyId: "3enqNHy38RSMG8samJ6evm",
@@ -153,7 +186,8 @@ const catalogo: Trabajo[] = [
     artists: ["Hey Kid", "Paul Alone"],
     cover: "/images/trabajos/hey-kid-y-es-bonito.jpg",
     preview: "https://p.scdn.co/mp3-preview/93c68d5f3641087ec064f14f64d383040fc6c801",
-    plays: 9475317,
+    plays: 10920560,
+    enDisco: true,
   },
   {
     spotifyId: "1TibgzzrdUY80Zz1Us3nQF",
@@ -162,7 +196,8 @@ const catalogo: Trabajo[] = [
     artists: ["Hey Kid", "Besmaya", "Inazio"],
     cover: "/images/trabajos/hey-kid-lo-que-haga-falta.jpg",
     preview: "https://p.scdn.co/mp3-preview/526b9145609b98d2add5c87df8076e6d2f7ff7ba",
-    plays: 7902618,
+    plays: 8593341,
+    enDisco: true,
   },
   {
     spotifyId: "03O8I7mjzJlIYELgoG5Ojw",
@@ -171,7 +206,7 @@ const catalogo: Trabajo[] = [
     artists: ["Maren"],
     cover: "/images/trabajos/maren-sekretuek.jpg",
     preview: "https://p.scdn.co/mp3-preview/21e76cce5f72f253dda2b1b14d03bfc4833b4554",
-    plays: 124195,
+    plays: 170679,
   },
   {
     spotifyId: "61MZER6cdAJvmKGwTQRLRo",
@@ -180,7 +215,7 @@ const catalogo: Trabajo[] = [
     artists: ["Lauren Nine"],
     cover: "/images/trabajos/lauren-nine-instantes.jpg",
     preview: "https://p.scdn.co/mp3-preview/3a22e2cb1933c58f9685ab9b030ac7c3cd2c5cf0",
-    plays: 72593,
+    plays: 72969,
   },
   {
     spotifyId: "2MT0ZTD3KdsnOMdxrXhdnG",
@@ -189,7 +224,7 @@ const catalogo: Trabajo[] = [
     artists: ["Maren"],
     cover: "/images/trabajos/maren-si-no-vuelvo-a-verte.jpg",
     preview: "https://p.scdn.co/mp3-preview/aa77870e5718540cbac5dd5c52c19bebbf12917f",
-    plays: 36033,
+    plays: 48717,
   },
   {
     spotifyId: "59Em0GbTuFkY72Qwrl3Pcf",
@@ -198,7 +233,7 @@ const catalogo: Trabajo[] = [
     artists: ["Jeremías San Martín"],
     cover: "/images/trabajos/jeremias-san-martin-me-vas-a-echar-de-menos.jpg",
     preview: "https://p.scdn.co/mp3-preview/e29f509db1d313a3ea25ea658eeed2c1a24721f1",
-    plays: 14226,
+    plays: 14653,
   },
   {
     spotifyId: "4vQpb15a3I1IXfMEpt2FB0",
@@ -207,7 +242,7 @@ const catalogo: Trabajo[] = [
     artists: ["Terrae", "Judit Neddermann"],
     cover: "/images/trabajos/terrae-delta.jpg",
     preview: "https://p.scdn.co/mp3-preview/fbd66b56456824252ac4ad8704e5e3946b91e234",
-    plays: 7531,
+    plays: 8011,
   },
   {
     spotifyId: "1qZyl7yVBfuU40atszXf4l",
@@ -216,7 +251,7 @@ const catalogo: Trabajo[] = [
     artists: ["Elio Haven"],
     cover: "/images/trabajos/elio-haven-to-be-true.jpg",
     preview: "https://p.scdn.co/mp3-preview/f709cc458acf9e6ea4cea4575306e6550a3b10ad",
-    plays: 7513,
+    plays: 7738,
   },
   {
     spotifyId: "1Dnmk7G0hCBnr48qnatrFg",
@@ -225,7 +260,7 @@ const catalogo: Trabajo[] = [
     artists: ["Claudia Infante"],
     cover: "/images/trabajos/claudia-infante-si-llueve-que-llueva.jpg",
     preview: "https://p.scdn.co/mp3-preview/c2b3ff885c44da7d2f0f6e0a0b5b9844a3fc6c8d",
-    plays: 7284,
+    plays: 9409,
   },
   {
     spotifyId: "6siI0u3cCLQPScp3geMrmK",
@@ -234,7 +269,7 @@ const catalogo: Trabajo[] = [
     artists: ["Biel Martí"],
     cover: "/images/trabajos/biel-marti-els-colors-de-la-magia.jpg",
     preview: "https://p.scdn.co/mp3-preview/82b45f942d8157e6c461ff0b63b85e4ed2e49e53",
-    plays: 7039,
+    plays: 7271,
   },
   {
     spotifyId: "1yF6957Bus7nqA8GctV500",
@@ -243,7 +278,7 @@ const catalogo: Trabajo[] = [
     artists: ["Jesús Prieto \"Pitti\""],
     cover: "/images/trabajos/jesus-prieto-pitti-lo-que-no-se-decir-con-palabras.jpg",
     preview: "https://p.scdn.co/mp3-preview/93681a7f0f40b355ee43f1e720adb3c0b57cc533",
-    plays: 1548,
+    plays: 1578,
   },
   {
     spotifyId: "14ACcOoge71D53rNxTjSGc",
@@ -252,7 +287,7 @@ const catalogo: Trabajo[] = [
     artists: ["PLA MOGUDA"],
     cover: "/images/trabajos/pla-moguda-senyora-bosch.jpg",
     preview: "https://p.scdn.co/mp3-preview/f90c3ec83bd7b4cb5d27cb10c93d54cf97410133",
-    plays: 2675,
+    plays: 4703,
   },
   {
     spotifyId: "1pDRWj7Mzw5rgXO5TS39Yv",
@@ -261,14 +296,8 @@ const catalogo: Trabajo[] = [
     artists: ["La Oveja Negra"],
     cover: "/images/trabajos/la-oveja-negra-tu-laberinto.jpg",
     preview: "https://p.scdn.co/mp3-preview/ced73e5818c3d48d1ff04d58cb769159655aa412",
-    plays: 1565,
+    plays: 20452,
   },
-];
-
-/** Primero los destacados, en su orden; luego el resto por reproducciones. */
-export const trabajos: Trabajo[] = [
-  ...catalogo.filter((t) => t.destacado),
-  ...catalogo.filter((t) => !t.destacado).sort((a, b) => b.plays - a.plays),
   // 2026-06-16
   {
     spotifyId: "5NN7fUmFi5GnkTD9ELOfnN",
@@ -277,7 +306,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Biel Martí", "María Cielos"],
     cover: "/images/trabajos/biel-marti-dins-la-batalla.jpg",
     preview: "https://p.scdn.co/mp3-preview/837e5c1dda61f8d383325efd9becb244e2cd4e8d",
-    plays: 0,
+    plays: 8286,
   },
   // 2026-02-27
   {
@@ -287,7 +316,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-ahora-que-nos-perdimos.jpg",
     preview: "https://p.scdn.co/mp3-preview/09955f4ffc607da67358c1e81b0e022e1cf2fc24",
-    plays: 0,
+    plays: 4387517,
+    enDisco: true,
   },
   // 2026-02-27
   {
@@ -297,7 +327,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-una-vez-mas.jpg",
     preview: "https://p.scdn.co/mp3-preview/dc1b2b7f265e0558b12b53b0c184bbb8923c196d",
-    plays: 0,
+    plays: 1741934,
+    enDisco: true,
   },
   // 2026-02-27
   {
@@ -307,7 +338,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid", "Paula Mattheus"],
     cover: "/images/trabajos/hey-kid-nuestro-hogar.jpg",
     preview: "https://p.scdn.co/mp3-preview/1dbae88b992b67cfc5040cb1789b811e4a88ac8d",
-    plays: 0,
+    plays: 630307,
+    enDisco: true,
   },
   // 2026-02-27
   {
@@ -317,7 +349,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-el-mundo-contigo.jpg",
     preview: "https://p.scdn.co/mp3-preview/c6f81147f9836dafd24b6dd6b11edbe8b4527cdf",
-    plays: 0,
+    plays: 1542332,
+    enDisco: true,
   },
   // 2026-02-27
   {
@@ -327,7 +360,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-nuestra-historia.jpg",
     preview: "https://p.scdn.co/mp3-preview/8843981d7d93b6dc820d2e0fb8557503de455a17",
-    plays: 0,
+    plays: 2789917,
+    enDisco: true,
   },
   // 2026-02-27
   {
@@ -337,7 +371,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-si-tu-no-estas.jpg",
     preview: "https://p.scdn.co/mp3-preview/c8d59dd0c0bb36080a4d9590fe1b3f5dbb6afef8",
-    plays: 0,
+    plays: 210927,
+    enDisco: true,
   },
   // 2026-02-27
   {
@@ -347,7 +382,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-de-alguna-manera.jpg",
     preview: "https://p.scdn.co/mp3-preview/7d166650dda9bd86b3ecccc292485ee476e33167",
-    plays: 0,
+    plays: 249215,
+    enDisco: true,
   },
   // 2026-02-27
   {
@@ -357,7 +393,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid", "Íñigo Merino"],
     cover: "/images/trabajos/hey-kid-alguien-deberia-hablar-con-dios.jpg",
     preview: "https://p.scdn.co/mp3-preview/3846c04e98b2076518abad9f35f23251346a2e6f",
-    plays: 0,
+    plays: 718307,
+    enDisco: true,
   },
   // 2026-02-27
   {
@@ -367,107 +404,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid", "Moni Motes"],
     cover: "/images/trabajos/hey-kid-por-si-volvemos-a-vernos.jpg",
     preview: "https://p.scdn.co/mp3-preview/df67cf73b1b82468a96ac93aab6012179cb5ca2d",
-    plays: 0,
-  },
-  // 2026-02-27
-  {
-    spotifyId: "0ceO3btLnwdjovDVrZOwyG",
-    released: "2026-02-27",
-    title: "noche de san juan",
-    artists: ["Hey Kid"],
-    cover: "/images/trabajos/hey-kid-noche-de-san-juan.jpg",
-    preview: "https://p.scdn.co/mp3-preview/fff855274dab2ef6e2a95346b95d6218ef0d36cd",
-    plays: 0,
-  },
-  // 2026-02-27
-  {
-    spotifyId: "3ngEo950TOB1UgEfog7IIC",
-    released: "2026-02-27",
-    title: "alguien como tú",
-    artists: ["Hey Kid"],
-    cover: "/images/trabajos/hey-kid-alguien-como-tu.jpg",
-    preview: "https://p.scdn.co/mp3-preview/516ee1b33e72ccb65ccfa808d78e36aa4f8cb7f7",
-    plays: 0,
-  },
-  // 2026-02-27
-  {
-    spotifyId: "7D3gy8sM4W9aWlKf6x0ZvO",
-    released: "2026-02-27",
-    title: "y es bonito",
-    artists: ["Hey Kid", "Paul Alone"],
-    cover: "/images/trabajos/hey-kid-y-es-bonito.jpg",
-    preview: "https://p.scdn.co/mp3-preview/93c68d5f3641087ec064f14f64d383040fc6c801",
-    plays: 0,
-  },
-  // 2026-02-27
-  {
-    spotifyId: "55uco7G8SmPv1mBYP5Ivrf",
-    released: "2026-02-27",
-    title: "qué hay de mi",
-    artists: ["Hey Kid"],
-    cover: "/images/trabajos/hey-kid-que-hay-de-mi.jpg",
-    preview: "https://p.scdn.co/mp3-preview/cb7a4cd6a6fec77ecce0f2ea677159404b7b0f81",
-    plays: 0,
-  },
-  // 2026-02-27
-  {
-    spotifyId: "0GflVlnYfHfeGEsfApjCbL",
-    released: "2026-02-27",
-    title: "donde estés tú",
-    artists: ["Hey Kid"],
-    cover: "/images/trabajos/hey-kid-donde-estes-tu.jpg",
-    preview: "https://p.scdn.co/mp3-preview/60465f6ed9dd722467ba5c7087b5c20dd56d2abc",
-    plays: 0,
-  },
-  // 2026-02-27
-  {
-    spotifyId: "4Cqe0KRurE0REtf1Weapz5",
-    released: "2026-02-27",
-    title: "saber de ti",
-    artists: ["Hey Kid"],
-    cover: "/images/trabajos/hey-kid-saber-de-ti.jpg",
-    preview: "https://p.scdn.co/mp3-preview/97540a89518d855f2518b36f2406ebe5bee09c7f",
-    plays: 0,
-  },
-  // 2026-02-27
-  {
-    spotifyId: "4zvVXoMufQo8L2pR6Byqjw",
-    released: "2026-02-27",
-    title: "si vienes a buscarme",
-    artists: ["Hey Kid"],
-    cover: "/images/trabajos/hey-kid-si-vienes-a-buscarme.jpg",
-    preview: "https://p.scdn.co/mp3-preview/0bc1f15fdf84fc86c52ede782eded072bf7d9401",
-    plays: 0,
-  },
-  // 2026-02-27
-  {
-    spotifyId: "2XTaRE2QCYcGBozxstCUjL",
-    released: "2026-02-27",
-    title: "lo que haga falta",
-    artists: ["Hey Kid", "Besmaya", "Inazio"],
-    cover: "/images/trabajos/hey-kid-lo-que-haga-falta.jpg",
-    preview: "https://p.scdn.co/mp3-preview/526b9145609b98d2add5c87df8076e6d2f7ff7ba",
-    plays: 0,
-  },
-  // 2026-02-27
-  {
-    spotifyId: "2Qp333fRbdnQcN4YaLrrKi",
-    released: "2026-02-27",
-    title: "más que ayer",
-    artists: ["Hey Kid"],
-    cover: "/images/trabajos/hey-kid-mas-que-ayer.jpg",
-    preview: "https://p.scdn.co/mp3-preview/7b0b7078b56b9acc3e550f8b6d9fb01c62590373",
-    plays: 0,
-  },
-  // 2026-02-27
-  {
-    spotifyId: "04tyCrnH8ZcMGVHCowefEI",
-    released: "2026-02-27",
-    title: "volver a empezar",
-    artists: ["Hey Kid"],
-    cover: "/images/trabajos/hey-kid-volver-a-empezar.jpg",
-    preview: "https://p.scdn.co/mp3-preview/d2ae7ea2393f1462f6faa6ed6ca6fa6d22f61064",
-    plays: 0,
+    plays: 727350,
+    enDisco: true,
   },
   // 2026-01-16
   {
@@ -477,7 +415,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Maren"],
     cover: "/images/trabajos/maren-zure-zain.jpg",
     preview: "https://p.scdn.co/mp3-preview/bb76fafe48844eeab1b4276e749c9510ee28ef27",
-    plays: 0,
+    plays: 242104,
   },
   // 2025-10-21
   {
@@ -487,7 +425,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Terrae"],
     cover: "/images/trabajos/terrae-ja-no-em-vols.jpg",
     preview: "https://p.scdn.co/mp3-preview/41eb11280369d9760a9495dad1e765a459bb7406",
-    plays: 0,
+    plays: 2798,
   },
   // 2025-10-21
   {
@@ -497,7 +435,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Terrae"],
     cover: "/images/trabajos/terrae-canco-de-les-plegadores.jpg",
     preview: "https://p.scdn.co/mp3-preview/2746444f7d74d24bf06649c4204af691e8502fb9",
-    plays: 0,
+    plays: 2149,
   },
   // 2025-10-21
   {
@@ -507,7 +445,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Terrae"],
     cover: "/images/trabajos/terrae-virginia-amposta.jpg",
     preview: "https://p.scdn.co/mp3-preview/df15f183fd5ccd82cf4a83b68a34af343ae190a1",
-    plays: 0,
+    plays: 4442,
   },
   // 2025-09-26
   {
@@ -517,7 +455,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Biel Martí"],
     cover: "/images/trabajos/biel-marti-el-quadern.jpg",
     preview: "https://p.scdn.co/mp3-preview/832e87930560f076dcf79f575050e35555df103d",
-    plays: 0,
+    plays: 27476,
   },
   // 2024-11-29
   {
@@ -527,7 +465,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-alguien-como-tu.jpg",
     preview: "https://p.scdn.co/mp3-preview/736b0b8858f3039ef8de3e1ea6b9d489ae87ba80",
-    plays: 0,
+    plays: 1067676,
+    enDisco: true,
   },
   // 2024-11-29
   {
@@ -537,7 +476,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-que-hay-de-mi.jpg",
     preview: "https://p.scdn.co/mp3-preview/74abe8487cb0bbc118d353ce9c05e13919f8a42a",
-    plays: 0,
+    plays: 1783025,
+    enDisco: true,
   },
   // 2024-11-29
   {
@@ -547,7 +487,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-donde-estes-tu.jpg",
     preview: "https://p.scdn.co/mp3-preview/ce1e497b764ffd7d4dd68bc63c3a0339844809ea",
-    plays: 0,
+    plays: 15059892,
+    enDisco: true,
   },
   // 2024-11-29
   {
@@ -557,7 +498,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-saber-de-ti.jpg",
     preview: "https://p.scdn.co/mp3-preview/8465e29f0c154cec965d5238689656be9a5b4736",
-    plays: 0,
+    plays: 9993384,
+    enDisco: true,
   },
   // 2024-11-29
   {
@@ -567,7 +509,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-si-vienes-a-buscarme.jpg",
     preview: "https://p.scdn.co/mp3-preview/d0786ae051a8d6051ace8c1424e7f48816dc8969",
-    plays: 0,
+    plays: 1107252,
+    enDisco: true,
   },
   // 2024-11-29
   {
@@ -577,7 +520,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-mas-que-ayer.jpg",
     preview: "https://p.scdn.co/mp3-preview/58d3dbdfed334b2c5f9df58ec58f5583ed9ae02a",
-    plays: 0,
+    plays: 1671410,
+    enDisco: true,
   },
   // 2024-11-29
   {
@@ -587,7 +531,8 @@ export const trabajos: Trabajo[] = [
     artists: ["Hey Kid"],
     cover: "/images/trabajos/hey-kid-volver-a-empezar.jpg",
     preview: "https://p.scdn.co/mp3-preview/a1cfe447279b9d42df4b69f902b6c79ec17061fe",
-    plays: 0,
+    plays: 6372444,
+    enDisco: true,
   },
   // 2024-10-25
   {
@@ -597,17 +542,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Jeremías San Martín"],
     cover: "/images/trabajos/jeremias-san-martin-verde-y-amarillo.jpg",
     preview: "https://p.scdn.co/mp3-preview/8a9c759619e0ed5d1bdeb23a6fcb27a64e4a3721",
-    plays: 0,
-  },
-  // 2024-06-14
-  {
-    spotifyId: "7mMv6W2Jny0fLAXuduxYPf",
-    released: "2024-06-14",
-    title: "y es bonito",
-    artists: ["Hey Kid", "Paul Alone"],
-    cover: "/images/trabajos/hey-kid-y-es-bonito.jpg",
-    preview: "https://p.scdn.co/mp3-preview/236177b1bbc19dd2ab6104f64ec5d1593b246366",
-    plays: 0,
+    plays: 14765,
   },
   // 2024-06-06
   {
@@ -617,7 +552,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Biel Martí"],
     cover: "/images/trabajos/biel-marti-teu.jpg",
     preview: "https://p.scdn.co/mp3-preview/0a76c6818e1e750d240edee4edefd97acb683b5e",
-    plays: 0,
+    plays: 4787,
   },
   // 2024-05-31
   {
@@ -627,7 +562,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Ariso"],
     cover: "/images/trabajos/ariso-sin-ti.jpg",
     preview: "https://p.scdn.co/mp3-preview/4c6c55d538bbe532d69a2bc638d289f5e193be80",
-    plays: 0,
+    plays: 1982,
   },
   // 2024-04-19
   {
@@ -637,17 +572,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Ariso"],
     cover: "/images/trabajos/ariso-tu-y-yo.jpg",
     preview: "https://p.scdn.co/mp3-preview/168be608e9639468fde40400210bb644db6e6b3b",
-    plays: 0,
-  },
-  // 2024-04-05
-  {
-    spotifyId: "6tGc5ksGGbMXsxjJLzYYfv",
-    released: "2024-04-05",
-    title: "donde estés tú",
-    artists: ["Hey Kid"],
-    cover: "/images/trabajos/hey-kid-donde-estes-tu.jpg",
-    preview: "https://p.scdn.co/mp3-preview/7aa2ea94290fa8dd60e33c7db6cc172552de9b6c",
-    plays: 0,
+    plays: 3989,
   },
   // 2023-10-20
   {
@@ -657,7 +582,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Ariso"],
     cover: "/images/trabajos/ariso-aviones-de-papel.jpg",
     preview: "https://p.scdn.co/mp3-preview/ad83123332924a7c5203b04b7fce4b2855ae996f",
-    plays: 0,
+    plays: 4478,
   },
   // 2023-06-30
   {
@@ -667,17 +592,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Malmö 040"],
     cover: "/images/trabajos/malmo-040-lo-que-hay-dentro-de-mi.jpg",
     preview: "https://p.scdn.co/mp3-preview/da1872b75acf6fdb21ed3f018df327c8028c5cd6",
-    plays: 0,
-  },
-  // 2023-04-21
-  {
-    spotifyId: "0FHOixexpCWOhOfpSMFnei",
-    released: "2023-04-21",
-    title: "Lo Que La Luna Gritaba",
-    artists: ["Susi Abanades", "Pol Bordas"],
-    cover: "/images/trabajos/susi-abanades-lo-que-la-luna-gritaba.jpg",
-    preview: "https://p.scdn.co/mp3-preview/243d5e9938765c0e5c2c846959ad3f3ff2f8d948",
-    plays: 0,
+    plays: 3259029,
   },
   // 2023-03-31
   {
@@ -687,7 +602,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Susi Abanades", "Pol Bordas"],
     cover: "/images/trabajos/susi-abanades-lo-que-la-luna-gritaba.jpg",
     preview: "https://p.scdn.co/mp3-preview/633a32120012214dbfa314e040fca1f22b91866c",
-    plays: 0,
+    plays: 54776,
   },
   // 2023-03-10
   {
@@ -697,17 +612,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Susi Abanades"],
     cover: "/images/trabajos/susi-abanades-te-volveria-a-elegir.jpg",
     preview: "https://p.scdn.co/mp3-preview/b9bd48ebe79c52b041b65eea9b98d514686484b5",
-    plays: 0,
-  },
-  // 2023-03-10
-  {
-    spotifyId: "72XnVJ3njBZ4bxG74b28xb",
-    released: "2023-03-10",
-    title: "Te Volvería A Elegir",
-    artists: ["Susi Abanades"],
-    cover: "/images/trabajos/susi-abanades-te-volveria-a-elegir.jpg",
-    preview: "https://p.scdn.co/mp3-preview/b9bd48ebe79c52b041b65eea9b98d514686484b5",
-    plays: 0,
+    plays: 86433,
   },
   // 2022-08-19
   {
@@ -717,7 +622,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Lluis Rotger"],
     cover: "/images/trabajos/lluis-rotger-entre-la-espada-y-la-pared.jpg",
     preview: "https://p.scdn.co/mp3-preview/9e815024bb5986caf32a8bbf748efb93bae2a1a6",
-    plays: 0,
+    plays: 1591,
   },
   // 2022-07-22
   {
@@ -727,7 +632,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Lluis Rotger"],
     cover: "/images/trabajos/lluis-rotger-cancion-de-amor-sin-tapujos.jpg",
     preview: "https://p.scdn.co/mp3-preview/654d790fc1a112567639275b1bc0caad3a1ca954",
-    plays: 0,
+    plays: 33076,
   },
   // 2022-03-18
   {
@@ -737,7 +642,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Jesús Prieto \"Pitti\""],
     cover: "/images/trabajos/jesus-prieto-pitti-moon-river.jpg",
     preview: "https://p.scdn.co/mp3-preview/936cdd102adf9628b3a3a4d9b66ff42180a2c84b",
-    plays: 0,
+    plays: 1260,
   },
   // 2022-01-14
   {
@@ -747,7 +652,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Susi Abanades", "Joan Isern"],
     cover: "/images/trabajos/susi-abanades-cuando-no-nos-echen-de-menos.jpg",
     preview: "https://p.scdn.co/mp3-preview/58dfea4a8588919d736c58cff96f9a8d62680dd6",
-    plays: 0,
+    plays: 40028,
   },
   // 2019-03-08
   {
@@ -757,7 +662,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Lauren Nine", "Jasperino"],
     cover: "/images/trabajos/lauren-nine-metamorfica.jpg",
     preview: "https://p.scdn.co/mp3-preview/ace44f8219640b0758aea4c9fac76f4d5118ad43",
-    plays: 0,
+    plays: 52705,
   },
   // 2018-05-25
   {
@@ -767,7 +672,7 @@ export const trabajos: Trabajo[] = [
     artists: ["Lauren Nine"],
     cover: "/images/trabajos/lauren-nine-intro.jpg",
     preview: "https://p.scdn.co/mp3-preview/b320958ed58dd024e8e12382c7f6fa9c521a16ab",
-    plays: 0,
+    plays: 7904,
   },
   // 2018-05-25
   {
@@ -777,6 +682,22 @@ export const trabajos: Trabajo[] = [
     artists: ["Lauren Nine"],
     cover: "/images/trabajos/lauren-nine-andromeda.jpg",
     preview: "https://p.scdn.co/mp3-preview/eaf78ff006b0171b011b9444aca239df791a3ac9",
-    plays: 0,
+    plays: 32909,
   },
 ];
+
+const fichas = catalogo.filter((t) => !t.enDisco);
+
+/** Primero los destacados, en su orden; luego el resto por reproducciones. */
+export const trabajos: Trabajo[] = [
+  ...fichas.filter((t) => t.destacado),
+  ...fichas.filter((t) => !t.destacado).sort((a, b) => b.plays - a.plays),
+];
+
+/**
+ * Lo que suena en la radio: todas las canciones, tambien las que van dentro de
+ * un disco. Se salta el disco si su fragmento ya es el de una cancion suelta.
+ */
+export const temasRadio: Trabajo[] = catalogo.filter(
+  (t) => t.tipo !== "album" || !catalogo.some((o) => o !== t && o.preview === t.preview),
+);
