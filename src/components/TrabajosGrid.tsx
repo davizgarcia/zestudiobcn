@@ -12,13 +12,15 @@ export type Ficha = {
   preview: string;
   /** Un disco entero enlaza al album en vez de al tema */
   tipo?: "track" | "album";
-  /** Cancion certificada Disco de Platino */
-  platino?: string;
+  /** Certificacion de Promusicae */
+  premio?: "platino" | "oro";
+  /** En un disco, la cancion que tiene el premio */
+  premioDe?: string;
 };
 import { pausarRadio } from "./RadioPlayer";
 
 type Dict = { showMore: string; showLess: string; showAll?: string };
-type Ui = { play: string; pause: string; cover: string; onSpotify: string; platinum: string };
+type Ui = { play: string; pause: string; cover: string; onSpotify: string; platinum: string; gold: string };
 
 export default function TrabajosGrid({
   trabajos,
@@ -157,10 +159,14 @@ export default function TrabajosGrid({
               <div className="min-w-0">
                 <h3 className="text-xl font-bold leading-tight text-white">{trabajo.title}</h3>
                 <p className="mt-1 text-amber-500">{artists}</p>
-                {trabajo.platino && (
+                {trabajo.premio && (
                   <p className="mt-1.5 flex items-center gap-1.5 text-xs text-neutral-300">
-                    <Disc3 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    {ui.platinum}: {trabajo.platino}
+                    <Disc3
+                      className={`h-4 w-4 shrink-0 ${trabajo.premio === "oro" ? "text-amber-400" : ""}`}
+                      aria-hidden="true"
+                    />
+                    {trabajo.premio === "oro" ? ui.gold : ui.platinum}
+                    {trabajo.premioDe && `: ${trabajo.premioDe}`}
                   </p>
                 )}
               </div>

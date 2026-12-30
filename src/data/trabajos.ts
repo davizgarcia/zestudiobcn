@@ -20,8 +20,10 @@ export type Trabajo = {
    * no sale suelta en la cuadricula, pero sigue sonando en la radio.
    */
   enDisco?: boolean;
-  /** Cancion certificada Disco de Platino: pinta el icono en la ficha */
-  platino?: string;
+  /** Certificacion de Promusicae: pinta el icono en la ficha */
+  premio?: "platino" | "oro";
+  /** En un disco, la cancion que tiene el premio */
+  premioDe?: string;
 };
 
 /**
@@ -55,7 +57,8 @@ const catalogo: Trabajo[] = [
     preview: "https://p.scdn.co/mp3-preview/3b6174c22a4ef28b0acd06f72d795b751c36bee7",
     plays: 92869482,
     destacado: true,
-    platino: "noche de san juan",
+    premio: "platino",
+    premioDe: "noche de san juan",
   },
   {
     spotifyId: "2G0bNyYe4kiEQ9AyCuw3NQ",
@@ -108,6 +111,7 @@ const catalogo: Trabajo[] = [
     preview: "https://p.scdn.co/mp3-preview/f5e6420cd57de253dd3141214ec76253e71c237a",
     plays: 71136507,
     destacado: true,
+    premio: "platino",
   },
   {
     spotifyId: "0OXUqgdMVTNGgV0LJ8irvP",
@@ -190,6 +194,7 @@ const catalogo: Trabajo[] = [
     preview: "https://p.scdn.co/mp3-preview/405d3ccb9637ec48ea6327abac7935526acd347b",
     plays: 26155715,
     destacado: true,
+    premio: "oro",
   },
   {
     spotifyId: "7A06ah5X99giuAenkTYEmB",
