@@ -43,7 +43,7 @@ export const videos: Video[] = [
   {
     youtubeId: "wQucO6R2j50",
     brand: "Pau Casals (3Cat)",
-    title: "Careta de la película y la docuserie · Voz: Carmen Aciar",
+    title: "Producción e interpretación de la careta de la película y la docuserie · Voz: Carmen Aciar",
     tipo: "publicidad",
     // Sin "ficha" a proposito: en YouTube esta OCULTO, y un video oculto no
     // lo puede comprobar Google, asi que la ficha saldria invalida. El dia
