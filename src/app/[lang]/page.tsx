@@ -158,6 +158,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               showAll: dict.trabajos.showAll,
             }}
             ui={dict.ui}
+            visibles={15}
             maximo={24}
             verTodo="https://open.spotify.com/playlist/4UucilDQDAREDjJFtlHo7Q"
           />

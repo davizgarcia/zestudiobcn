@@ -36,8 +36,8 @@ export type Trabajo = {
  * canciones. Spotify comparte el contador entre el single y la version del
  * disco, asi que cada cancion va una sola vez.
  *
- * La web muestra los 18 primeros y el resto se ven al pulsar "Ver mas
- * trabajos", asi la cuadricula queda completa (filas de 3).
+ * La web muestra los 15 primeros, que son los fijos, y al pulsar "Ver mas"
+ * salen hasta 24 (filas de 3). Los numeros estan en page.tsx.
  *
  * Los temas sin contador (plays: 0) van al final, en el orden en que
  * aparecen aqui: de publicacion mas reciente a mas antigua.
@@ -56,17 +56,6 @@ const catalogo: Trabajo[] = [
     plays: 92869482,
     destacado: true,
     platino: "noche de san juan",
-  },
-  {
-    // Disco entero: suena "ahora que nos perdimos"
-    spotifyId: "1lTecC1ERO5KNAisx73VIW",
-    tipo: "album",
-    released: "2026-02-27",
-    title: "bienvenidos a nuevos lugares",
-    artists: ["Hey Kid"],
-    cover: "/images/trabajos/hey-kid-bienvenidos-a-nuevos-lugares.jpg",
-    preview: "https://p.scdn.co/mp3-preview/09955f4ffc607da67358c1e81b0e022e1cf2fc24",
-    plays: 105867288,
   },
   {
     spotifyId: "2G0bNyYe4kiEQ9AyCuw3NQ",
@@ -181,6 +170,18 @@ const catalogo: Trabajo[] = [
     destacado: true,
   },
   {
+    // Disco entero: suena "ahora que nos perdimos"
+    spotifyId: "1lTecC1ERO5KNAisx73VIW",
+    tipo: "album",
+    released: "2026-02-27",
+    title: "bienvenidos a nuevos lugares",
+    artists: ["Hey Kid"],
+    cover: "/images/trabajos/hey-kid-bienvenidos-a-nuevos-lugares.jpg",
+    preview: "https://p.scdn.co/mp3-preview/09955f4ffc607da67358c1e81b0e022e1cf2fc24",
+    plays: 105867288,
+    destacado: true,
+  },
+  {
     spotifyId: "3Ts4fStHVtUojl6pEW4TJR",
     released: "2022-06-17",
     title: "La Última Canción",
@@ -188,6 +189,37 @@ const catalogo: Trabajo[] = [
     cover: "/images/trabajos/malmo-040-la-ultima-cancion.jpg",
     preview: "https://p.scdn.co/mp3-preview/405d3ccb9637ec48ea6327abac7935526acd347b",
     plays: 26155715,
+    destacado: true,
+  },
+  {
+    spotifyId: "7A06ah5X99giuAenkTYEmB",
+    released: "2023-06-30",
+    title: "Lo Que Hay Dentro de Mí",
+    artists: ["Malmö 040"],
+    cover: "/images/trabajos/malmo-040-lo-que-hay-dentro-de-mi.jpg",
+    preview: "https://p.scdn.co/mp3-preview/da1872b75acf6fdb21ed3f018df327c8028c5cd6",
+    plays: 3259029,
+    destacado: true,
+  },
+  {
+    spotifyId: "1pDRWj7Mzw5rgXO5TS39Yv",
+    released: "2026-11-13",
+    title: "Tu Laberinto",
+    artists: ["La Oveja Negra"],
+    cover: "/images/trabajos/la-oveja-negra-tu-laberinto.jpg",
+    preview: "https://p.scdn.co/mp3-preview/ced73e5818c3d48d1ff04d58cb769159655aa412",
+    plays: 20452,
+    destacado: true,
+  },
+  {
+    spotifyId: "4rDgBYFQyJkXm1Lu5LRmUf",
+    released: "2025-09-26",
+    title: "El quadern",
+    artists: ["Biel Martí"],
+    cover: "/images/trabajos/biel-marti-el-quadern.jpg",
+    preview: "https://p.scdn.co/mp3-preview/832e87930560f076dcf79f575050e35555df103d",
+    plays: 27476,
+    destacado: true,
   },
   {
     spotifyId: "3enqNHy38RSMG8samJ6evm",
@@ -290,15 +322,6 @@ const catalogo: Trabajo[] = [
     cover: "/images/trabajos/pla-moguda-senyora-bosch.jpg",
     preview: "https://p.scdn.co/mp3-preview/f90c3ec83bd7b4cb5d27cb10c93d54cf97410133",
     plays: 4703,
-  },
-  {
-    spotifyId: "1pDRWj7Mzw5rgXO5TS39Yv",
-    released: "2026-11-13",
-    title: "Tu Laberinto",
-    artists: ["La Oveja Negra"],
-    cover: "/images/trabajos/la-oveja-negra-tu-laberinto.jpg",
-    preview: "https://p.scdn.co/mp3-preview/ced73e5818c3d48d1ff04d58cb769159655aa412",
-    plays: 20452,
   },
   // 2026-06-16
   {
@@ -450,16 +473,6 @@ const catalogo: Trabajo[] = [
     preview: "https://p.scdn.co/mp3-preview/df15f183fd5ccd82cf4a83b68a34af343ae190a1",
     plays: 4442,
   },
-  // 2025-09-26
-  {
-    spotifyId: "4rDgBYFQyJkXm1Lu5LRmUf",
-    released: "2025-09-26",
-    title: "El quadern",
-    artists: ["Biel Martí"],
-    cover: "/images/trabajos/biel-marti-el-quadern.jpg",
-    preview: "https://p.scdn.co/mp3-preview/832e87930560f076dcf79f575050e35555df103d",
-    plays: 27476,
-  },
   // 2024-11-29
   {
     spotifyId: "6uoZFef5I7kDZ3yfNRpESu",
@@ -586,16 +599,6 @@ const catalogo: Trabajo[] = [
     cover: "/images/trabajos/ariso-aviones-de-papel.jpg",
     preview: "https://p.scdn.co/mp3-preview/ad83123332924a7c5203b04b7fce4b2855ae996f",
     plays: 4478,
-  },
-  // 2023-06-30
-  {
-    spotifyId: "7A06ah5X99giuAenkTYEmB",
-    released: "2023-06-30",
-    title: "Lo Que Hay Dentro de Mí",
-    artists: ["Malmö 040"],
-    cover: "/images/trabajos/malmo-040-lo-que-hay-dentro-de-mi.jpg",
-    preview: "https://p.scdn.co/mp3-preview/da1872b75acf6fdb21ed3f018df327c8028c5cd6",
-    plays: 3259029,
   },
   // 2023-03-31
   {
