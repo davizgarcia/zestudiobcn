@@ -161,6 +161,16 @@ const catalogo: Trabajo[] = [
     destacado: true,
   },
   {
+    spotifyId: "2MT0ZTD3KdsnOMdxrXhdnG",
+    released: "2026-05-08",
+    title: "Si no vuelvo a verte",
+    artists: ["Maren"],
+    cover: "/images/trabajos/maren-si-no-vuelvo-a-verte.jpg",
+    preview: "https://p.scdn.co/mp3-preview/aa77870e5718540cbac5dd5c52c19bebbf12917f",
+    plays: 48717,
+    destacado: true,
+  },
+  {
     spotifyId: "5rIPGNOUHCkNoSdlvphReB",
     released: "2026-09-14",
     title: "Ja Emprenya!",
@@ -217,15 +227,6 @@ const catalogo: Trabajo[] = [
     cover: "/images/trabajos/lauren-nine-instantes.jpg",
     preview: "https://p.scdn.co/mp3-preview/3a22e2cb1933c58f9685ab9b030ac7c3cd2c5cf0",
     plays: 72969,
-  },
-  {
-    spotifyId: "2MT0ZTD3KdsnOMdxrXhdnG",
-    released: "2026-05-08",
-    title: "Si no vuelvo a verte",
-    artists: ["Maren"],
-    cover: "/images/trabajos/maren-si-no-vuelvo-a-verte.jpg",
-    preview: "https://p.scdn.co/mp3-preview/aa77870e5718540cbac5dd5c52c19bebbf12917f",
-    plays: 48717,
   },
   {
     spotifyId: "59Em0GbTuFkY72Qwrl3Pcf",
