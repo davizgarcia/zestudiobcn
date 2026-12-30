@@ -138,7 +138,7 @@ const catalogo: Trabajo[] = [
     cover: "/images/trabajos/maren-berandu.jpg",
     preview: "https://p.scdn.co/mp3-preview/cbd3187ce8ff8ca82d07497bc170bd370f5382f7",
     plays: 82025,
-    destacado: true,
+    enDisco: true,
   },
   {
     spotifyId: "35asUXcK4uvCEcJCRIlHXz",
@@ -207,6 +207,7 @@ const catalogo: Trabajo[] = [
     cover: "/images/trabajos/maren-sekretuek.jpg",
     preview: "https://p.scdn.co/mp3-preview/21e76cce5f72f253dda2b1b14d03bfc4833b4554",
     plays: 170679,
+    enDisco: true,
   },
   {
     spotifyId: "61MZER6cdAJvmKGwTQRLRo",
@@ -416,6 +417,7 @@ const catalogo: Trabajo[] = [
     cover: "/images/trabajos/maren-zure-zain.jpg",
     preview: "https://p.scdn.co/mp3-preview/bb76fafe48844eeab1b4276e749c9510ee28ef27",
     plays: 242104,
+    enDisco: true,
   },
   // 2025-10-21
   {
